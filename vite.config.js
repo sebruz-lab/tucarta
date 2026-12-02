@@ -40,6 +40,9 @@ export default defineConfig({
                 ],
             },
             workbox: {
+                // Borra el cache 'firestore' que dejo la regla vieja, que
+                // guardaba las cartas de la persona. Ver el archivo.
+                importScripts: ['/cartas/limpiar-cache-viejo.js'],
                 // El WASM y las efemerides son el motor: sin eso no calcula nada.
                 globPatterns: ['**/*.{js,css,html,woff2,wasm,se1,png,svg}'],
                 // Sedna y Eris traen su propia efemeride: no van en la
@@ -86,15 +89,30 @@ export default defineConfig({
                         },
                     },
                     {
-                        // La config (links de consulta) y las cartas
-                        // guardadas: si hay internet se piden de nuevo, y si
-                        // no, vale lo ultimo que se vio.
-                        urlPattern: ({ url }) => url.hostname === 'firestore.googleapis.com',
+                        // La config (los links de consulta), y SOLO eso.
+                        //
+                        // Hasta la auditoria del 28/11/2026 esta regla
+                        // cacheaba todo firestore.googleapis.com, o sea que
+                        // tambien se guardaban las cartas de la persona: la
+                        // app se cuida de no mandar los datos de nacimiento
+                        // al servidor y terminaban igual en el Cache Storage
+                        // del navegador, 30 dias, afuera del localStorage
+                        // que limpia el boton "borrar" y sin vaciarse al
+                        // cerrar sesion. En una maquina compartida y con la
+                        // red lenta, el NetworkFirst le podia servir a la
+                        // segunda persona la respuesta de la primera.
+                        //
+                        // La config es publica y la misma para todo el mundo,
+                        // asi que esa si vale cachearla. Las cartas se piden
+                        // siempre a la red: sin internet no hay cartas
+                        // guardadas, y es lo correcto.
+                        urlPattern: ({ url }) => url.hostname === 'firestore.googleapis.com'
+                            && url.pathname.includes('/tucarta_config/'),
                         handler: 'NetworkFirst',
                         options: {
                             cacheName: 'firestore',
                             networkTimeoutSeconds: 5,
-                            expiration: { maxEntries: 200, maxAgeSeconds: 30 * 24 * 60 * 60 },
+                            expiration: { maxEntries: 20, maxAgeSeconds: 30 * 24 * 60 * 60 },
                             cacheableResponse: { statuses: [0, 200] },
                         },
                     },

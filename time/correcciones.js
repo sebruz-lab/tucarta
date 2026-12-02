@@ -37,6 +37,15 @@ const H = 3600;
 const FUENTE_SHN = 'Servicio de Hidrografia Naval, tabla de la hora oficial argentina: https://www.hidro.gov.ar/observatorio/LaHora.asp?op=3';
 const FUENTE_WIKI = 'https://es.wikipedia.org/wiki/Hora_oficial_argentina';
 
+// Las normas que aparecieron el 1/12/2026 en SAIJ y en el Boletin Oficial.
+// El detalle de cada una, con su articulado transcripto y las vias que
+// quedaron cerradas, esta en notas/husos-fuentes-primarias.md.
+const FUENTE_1074 = 'Decreto nacional 1074/89 del 13/10/1989, BO 19/10/1989 n.o 26742 p. 8: -2 del tercer domingo de octubre al primer domingo de marzo, sin excepciones provinciales';
+const FUENTE_CBA = 'Ley 7992 de Cordoba, 22/11/1990, BO provincial 28/11/1990: fija -3 como hora oficial de la provincia, y no hay norma cordobesa posterior hasta 2007';
+const FUENTE_SALTA = 'Ley 6607 de Salta, 30/10/1990, BO provincial 15/11/1990: fija -3 desde la promulgacion';
+const FUENTE_PRENSA91 = 'Microsemanario de Exactas (UBA) n.o 37, semana del 15/10/1991: lista provincia por provincia quienes adhirieron al cambio del 20/10: http://www.fcen.uba.ar/prensa/micro/1991/ms37.htm';
+const FUENTE_PRENSA92 = 'Microsemanario de Exactas (UBA) n.o 83, semana del 12/10/1992, citando Pagina/12 del 17: http://www.fcen.uba.ar/prensa/micro/1992/ms83.htm';
+
 export const CORRECCIONES = [
     {
         // tzdata mete ocho provincias en America/Argentina/Cordoba y les
@@ -80,9 +89,24 @@ export const CORRECCIONES = [
         desde: utc(1991, 3, 3, 2),
         hasta: utc(1991, 10, 20, 4),
         periodos: [[utc(1991, 3, 3, 2), -3 * H, 0]],
+        //
+        // OJO, desde el 1/12/2026. De las cuatro zonas, dos quedaron
+        // probadas con ley provincial (Cordoba por la 7992 y Salta por la
+        // 6607, las dos de noviembre de 1990, que les fijan -3 y no tienen
+        // norma posterior que las mueva) y una quedo DESMENTIDA: la ley
+        // 4579 de Catamarca pone a esa provincia en -4 justamente entre el
+        // primer domingo de marzo y el tercer domingo de octubre, o sea
+        // que del 3/3 al 5/5/1991 tzdata tenia razon y esta correccion la
+        // empeora. No se cambia el huso porque la zona cubre tambien
+        // Chubut, al que ninguna ley catamarquena alcanza: va por aviso
+        // (decision de Seba del 1/12/2026, ver time/avisos.js). Tucuman
+        // sigue sin norma, en ninguna de las dos direcciones.
         motivo: 'La hora oficial argentina entre el 3/3/1991 y el 19/10/1991 fue UTC-3.',
         fuentes: [
             FUENTE_SHN,
+            FUENTE_1074,
+            FUENTE_CBA,
+            FUENTE_SALTA,
             FUENTE_WIKI,
             'Atlas de ACS via Solar Fire: Parana 31/3/1991 y 1/6/1991 en UTC-3',
             'Atlas de ACS via Solar Fire: Salta, Tucuman, Catamarca y Chubut el 11/6/1991 en UTC-3',
@@ -122,10 +146,21 @@ export const CORRECCIONES = [
         desde: utc(1991, 10, 20, 4),
         hasta: utc(1992, 3, 1, 2),
         periodos: [[utc(1991, 10, 20, 4), -3 * H, 0]],
+        //
+        // OJO, desde el 1/12/2026. La prensa de la semana del cambio pone
+        // a cuatro de las ocho provincias de la zona Cordoba (Santiago del
+        // Estero, Chaco, Formosa y Corrientes) entre las que SI adhirieron,
+        // y a Salta tambien. Las lecturas que sostienen esta correccion son
+        // de Cordoba y Parana, o sea dos puntas de ocho. No se cambia el
+        // huso -- es un empate entre prensa contemporanea y atlas, sin
+        // norma que lo dirima -- y las cinco provincias quedan avisadas.
+        // Catamarca es aparte: ahi si hay norma, y dice que adhirio del
+        // 20/10 al 10/11/1991 (decretos-leyes 4638 y 4650).
         motivo: 'Estas zonas no adhirieron al horario de verano 1991-92.',
         fuentes: [
-            FUENTE_SHN, FUENTE_WIKI,
-            'Atlas de ACS via Solar Fire: Cordoba, Parana, Salta, Tucuman, Catamarca y Chubut, 11/12/1991 en UTC-3'
+            FUENTE_SHN, FUENTE_1074, FUENTE_WIKI,
+            'Atlas de ACS via Solar Fire: Cordoba, Parana, Salta, Tucuman, Catamarca y Chubut, 11/12/1991 en UTC-3',
+            FUENTE_PRENSA91
         ]
     },
     {
@@ -145,6 +180,11 @@ export const CORRECCIONES = [
             // El 18/5 a las 0 h segun el reloj que regia (-4).
             [utc(1991, 5, 18, 4), -3 * H, 0]
         ],
+        //
+        // Barrido del 1/12/2026: en SAIJ no existe NINGUNA norma de
+        // 1988-1993 sobre hora oficial de La Rioja, asi que esta fecha
+        // sigue apoyada solo en la lectura del atlas. Tampoco la hay para
+        // el 7/5 de tzdata: ninguna de las dos fechas tiene decreto.
         motivo: 'La Rioja estuvo en UTC-4 hasta el 18/5/1991, no hasta el 7/5.',
         fuentes: [
             FUENTE_SHN,
@@ -174,8 +214,21 @@ export const CORRECCIONES = [
         desde: utc(1990, 10, 21, 3),
         hasta: utc(1991, 3, 3, 2),
         periodos: [[utc(1990, 10, 21, 3), -3 * H, 0]],
+        //
+        // OJO, desde el 1/12/2026. Las dos normas que aparecieron fijan el
+        // comienzo mas tarde que esta correccion: la ley 4579 de Catamarca
+        // rige desde el 11/11/1990 y la ley 6607 de Salta se sanciono el
+        // 30/10/1990 (BO 15/11), asi que las primeras semanas del verano
+        // las dos provincias siguieron en el -2 nacional. Van por aviso,
+        // no por huso, porque las zonas arrastran Chubut, La Pampa,
+        // Neuquen y Rio Negro, que no tienen norma.
         motivo: 'Salta, Tucuman, Catamarca y Chubut no adhirieron al horario de verano 1990-91.',
-        fuentes: [FUENTE_SHN, FUENTE_WIKI, 'Atlas de ACS via Solar Fire: 11/12/1990 en UTC-3']
+        fuentes: [
+            FUENTE_SHN, FUENTE_1074, FUENTE_WIKI,
+            'Atlas de ACS via Solar Fire: 11/12/1990 en UTC-3',
+            'Ley 4579 de Catamarca, 7/11/1990, BO provincial 11/12/1990: -3 entre el tercer domingo de octubre y el primer domingo de marzo, desde el 11/11/1990',
+            FUENTE_SALTA
+        ]
     },
     {
         // La Rioja se queda en -3 los tres veranos, pero conserva el -4
@@ -195,6 +248,12 @@ export const CORRECCIONES = [
     {
         // San Juan si adhirio en el 90-91 (el atlas la da en -2 el
         // 11/12/1990), asi que entra recien desde el verano siguiente.
+        //
+        // OJO, desde el 1/12/2026: su ley 6108 (4/10/1990, BO provincial
+        // 5/11/1990) dice lo contrario -- le fija -3 del 15 de octubre al
+        // ultimo dia de febrero --, pero no fija fecha de vigencia y la
+        // lectura del atlas es de un mes despues de la publicacion. Empate:
+        // no se toca el huso y la provincia queda avisada.
         zonas: ['America/Argentina/La_Rioja', 'America/Argentina/San_Juan'],
         codigo: 2,
         desde: utc(1991, 10, 20, 3),
@@ -232,11 +291,19 @@ export const CORRECCIONES = [
         desde: utc(1992, 10, 18, 3),
         hasta: utc(1993, 3, 7, 2),
         periodos: [[utc(1992, 10, 18, 3), -3 * H, 0]],
+        //
+        // OJO, desde el 1/12/2026. El Microsemanario del 12/10/1992,
+        // citando Pagina/12, pone a Jujuy, Tucuman, Catamarca y Entre Rios
+        // entre las que adhirieron, y confirma en -3 a Salta, La Rioja,
+        // Formosa, Chaco, Corrientes, Misiones, Santa Fe, Cordoba y San
+        // Juan, que es lo que calculamos. Las cuatro en disputa quedan
+        // avisadas y el huso no se toca.
         motivo: 'Estas provincias no adhirieron al horario de verano 1992-93.',
         fuentes: [
             FUENTE_SHN, FUENTE_WIKI,
             'Atlas de ACS via Solar Fire: 11/12/1992 en UTC-3 (Jujuy releida, BZT2 -3)',
-            'Atlas de ACS via Solar Fire: Buenos Aires, Santa Cruz y Tierra del Fuego si adhirieron (BZ2D -2 el 11/12 de 1990, 1991 y 1992)'
+            'Atlas de ACS via Solar Fire: Buenos Aires, Santa Cruz y Tierra del Fuego si adhirieron (BZ2D -2 el 11/12 de 1990, 1991 y 1992)',
+            FUENTE_PRENSA92
         ]
     }
 ];

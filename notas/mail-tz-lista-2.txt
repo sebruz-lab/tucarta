@@ -1,0 +1,188 @@
+To: tz@iana.org
+Cc: Alois Treindl <[su direccion]>
+Subject: Re: Argentina 1991-1993: America/Argentina/Cordoba groups provinces that kept different time
+
+Hello,
+
+Short version, so you can decide whether to read on. I went back to the
+Argentine legal sources and I now have the four national decrees that
+governed summer time from 1988 to 1993 and nine provincial norms, with
+their articles and their Boletin Oficial dates. Three of them confirm
+data the file already carries -- including the source for Rule Arg
+1989/1993, which the file has without a citation. Four contradict lines
+that are in the file today. And two claims the file makes in its own
+comments turn out to have no norm behind them at all.
+
+Everything below is from SAIJ (www.saij.gob.ar, the Justice Ministry's
+legal database, which indexes provincial legislation and publishes the
+articles) and from the Boletin Oficial's own scanned editions. No atlas
+is involved in any of it. I can send the full transcriptions, the URLs
+and the scans for anything here; I kept this to what each norm settles.
+
+Each section stands on its own, so you can stop wherever it stops being
+useful. What I would most like is an answer to the last one.
+
+
+1. THE NATIONAL FRAMEWORK: FOUR DECREES, NOT ONE PER SUMMER
+
+  - Decreto 1749/88, signed 1988-11-29, BO 1988-12-06: -02 from
+    1 December to 16 March, every year, "para todo el territorio de
+    nuestro pais".
+  - Decreto 295/89, 1989-03-01, BO 1989-03-07: brings the 1989 return
+    to -03 forward to 5 March, so that it falls before the school year
+    begins. (I have the recitals from the scan; the operative articles
+    fall outside the clipping the Boletin serves, so I have not seen
+    them.)
+  - Decreto 1074/89, 1989-10-13, BO 1989-10-19, no. 26742 p. 8: -02
+    from 0h of the third Sunday of October to 0h of the first Sunday of
+    March, every year.
+  - Decreto 2097/93, 1993-10-15, BO 1993-10-18, no. 27745 p. 16:
+    repeals 1074/89, on the grounds that "la crisis energetica que se
+    instauro a mediados del ano 1988 puede considerarse definitivamente
+    superada".
+
+Two things follow.
+
+First, Rule Arg 1989/1993 Mar Sun>=1 and Rule Arg 1989/1992 Oct Sun>=15
+are decree 1074/89's two articles, almost word for word -- and Sun>=15
+is in fact the third Sunday in each of 1989, 1990, 1991 and 1992
+(15 October, 21 October, 20 October, 18 October). The rule the file
+already has can now carry a decree number, a signature date and a
+Boletin Oficial citation.
+
+Second, and this was the point of my earlier message: none of the four
+decrees names a single province, as adhering or as excepted. The
+national time was -03 from the first Sunday of March to the third Sunday
+of October throughout. Every -04 in 1991 is therefore a provincial
+departure, and has to be shown province by province.
+
+
+2. WHAT THE PROVINCIAL NORMS CONFIRM
+
+  - Mendoza. Ley 5566 (sanctioned 1990-09-12, provincial BO 1990-11-05)
+    set -04 from 1 March to 14 October and -03 from 15 October. That is
+    exactly the four instants America/Argentina/Mendoza carries:
+    1990 Oct 15, 1991 Mar 1, 1991 Oct 15, 1992 Mar 1. Ley 5841
+    (1992-04-22, provincial BO 1992-05-11), article 3, repeals it and
+    sets -03 for the whole year. One loose end: 5841's article 2
+    delegates the changeover date to the promulgating decree, which I
+    have not found. Contemporary press has Mendoza still at -04 in
+    October 1992, which is consistent with the file's 1992 Oct 18, but
+    undocumented.
+  - San Luis. Ley 4891 (1990-11-19) adopts -03 permanently "a partir de
+    la hora Cero (0) del dia Primero (1) de Junio de mil novecientos
+    noventa y Uno", with clocks moved forward sixty minutes. The Zone
+    has 1991 Jun 1.
+  - San Juan. Ley 6108 (1990-10-04, provincial BO 1990-11-05) set -04
+    from 1 March to 14 October; the Zone has 1991 Mar 1. Ley 6147
+    (1991-05-02, provincial BO 1991-05-14) sets -03 and repeals 6108.
+    The Zone's 1991 May 7 falls between sanction and publication, so the
+    promulgating decree would settle it.
+
+
+3. WHAT THEY CONTRADICT
+
+Catamarca has a complete legal chain, and it is the clearest case:
+
+  - Ley 4579, sanctioned 1990-11-07, promulgated by provincial decree
+    2021/90, provincial BO 1990-12-11: -04 "entre el primer Domingo de
+    Marzo y el tercer Domingo de Octubre de cada ano" and -03 the rest
+    of the year, with the change made at 0h of 1990-11-11.
+  - Decreto-Ley 4592, 1991-05-03, provincial BO 1991-05-07: repeals
+    4579; from 0h of "domingo 05 de Mayo de 1991", -03.
+  - Decreto-Ley 4638, 1991-10-15, provincial BO 1991-10-22: Catamarca
+    adheres to national decree 1074/89, so -02 from 1991-10-20.
+  - Decreto-Ley 4650, 1991-11-07, provincial BO 1991-11-22: repeals
+    4638; from 0h of "domingo 10 de noviembre de 1.991", -03 again.
+
+Against America/Argentina/Catamarca, that means the Zone's start date is
+right and now has a norm -- the first Sunday of March 1991 is 3 March,
+which is what the Zone has -- but the -04 should end on 1991-05-05, not
+run to 1991-10-20. And the three weeks at -02 between 20 October and
+10 November 1991 are not in the file at all. Also: Chubut is in that same
+Zone, and no Catamarca law can speak for it.
+
+Cordoba and Salta each legislated -03 for themselves before the 1991
+winter, and nothing moved them to -04:
+
+  - Cordoba, ley 7992, 1990-11-22, provincial BO 1990-11-28: -03 as the
+    province's official time, from the Sunday following promulgation. It
+    stayed in force until ley 9458 of 2007. There is no later Cordoba
+    norm in the period.
+  - Salta, ley 6607, 1990-10-30, provincial BO 1990-11-15: -03 "a partir
+    de la promulgacion de la presente ley", with an article instructing
+    the executive to notify the nation and the other provinces.
+
+Both Zones currently put those provinces at -04 from 1991-03-03 to
+1991-10-20.
+
+
+4. CONTEMPORARY PRESS, PROVINCE BY PROVINCE
+
+The Microsemanario, the weekly bulletin of the University of Buenos
+Aires science faculty, is still online and cites Pagina/12. It is a
+secondary source, but a contemporary one, published in the week of each
+change.
+
+Its issue for the week of 1991-10-15 lists who adhered to the change of
+Sunday the 20th and who refused. Of the eight provinces grouped into
+America/Argentina/Cordoba, four adhered (Santiago del Estero, Chaco,
+Formosa, Corrientes) and four did not (Cordoba, Santa Fe, Entre Rios,
+Misiones). In the Salta Zone, Salta adhered while La Pampa and Rio Negro
+did not.
+
+Its issues of 1992-03-03 and 1992-10-12 both state that through the
+winter of 1992 the only province at -04 was Mendoza.
+
+    http://www.fcen.uba.ar/prensa/micro/1991/ms37.htm
+    http://www.fcen.uba.ar/prensa/micro/1992/ms52.htm
+    http://www.fcen.uba.ar/prensa/micro/1992/ms83.htm
+
+So within a single Zone, in a single week, half the provinces went one
+way and half the other -- and the 1991 and 1992 lists do not match each
+other either: Salta adhered in 1991 and not in 1992, Tucuman the other
+way round, Entre Rios the other way round. The comment above
+America/Argentina/Cordoba already records Shanks's claim that four of
+its eight provinces left -04 between December 1990 and April 1991; the
+press names four that adhered in October 1991. Either way, one Zone line
+cannot represent it.
+
+
+5. WHAT I DID NOT FIND, WHICH MATTERS AS MUCH
+
+I searched SAIJ exhaustively -- by subject descriptor and by full text,
+across every jurisdiction, with no date filter, then went through by
+hand everything falling between 1988 and 1994. There is no norm on
+official time in that period for Santiago del Estero, La Rioja, Tucuman,
+Chubut, Entre Rios, Santa Fe, Misiones, Chaco, Formosa, Corrientes,
+La Pampa, Rio Negro, Neuquen or Jujuy.
+
+SAIJ is not exhaustive for old provincial bulletins, so this is not proof
+of absence. But it does mean that two claims the file makes have no norm
+supporting them: Santiago del Estero at -04 from 1 to 26 April 1991,
+which the comment attributes to Shanks, and La Rioja leaving -04 on
+1991-05-07. Tucuman's -04 for 1991 has none either, in any direction.
+
+
+6. WHAT WOULD HELP
+
+I am not proposing a patch, because I would rather not guess at the
+form. Concretely:
+
+  - Is decree number plus Boletin Oficial date plus a transcription of
+    the operative article enough, or do you want the scans?
+  - Does a provincial law suffice to justify splitting a Zone, or do you
+    also want the national norm the province was departing from?
+  - For a case like Catamarca, where the norm is clear but the Zone also
+    covers a province the norm cannot reach, is the preference to follow
+    the documented province and note the other in a comment, or to leave
+    the data and record the finding in the comment only?
+
+I will put the work into whatever form is useful. And if there is
+appetite for it, I can keep going: the promulgating decrees of Mendoza's
+5841 and San Juan's 6147, and the provincial bulletins of Santiago del
+Estero and La Rioja for 1991, are the next things I would chase.
+
+Best regards,
+[tu nombre]
+[sebabru.com]

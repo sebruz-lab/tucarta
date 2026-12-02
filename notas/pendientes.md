@@ -8,8 +8,18 @@ Lo que Seba pidió y todavía no está hecho. Se van tachando a medida que salen
 - Las seis provincias de la zona Córdoba sin consultar (Santa Fe, Santiago del
   Estero, Chaco, Corrientes, Formosa y Misiones) en el verano 90-91: es el único
   tramo que quedó resuelto por pronóstico y no por lectura.
-- La respuesta de IANA al primer mail, con el borrador listo en
-  `notas/mail-iana-argentina-2.txt`.
+- La lista `tz@iana.org` no contesto ninguno de los dos mails. El 01/12/2026
+  contesto en privado **Alois Treindl** (Astrodienst): Solar Fire no es fuente
+  respetable para esa comunidad, lo que pesa son textos de leyes y recortes de
+  diarios. Los dos borradores de respuesta estan en
+  `notas/mail-tz-lista-2.txt` (para la lista, con copia a el) y
+  `notas/mail-alois-respuesta.txt` (privado). El relevamiento de fuentes
+  primarias esta en `notas/husos-fuentes-primarias.md`.
+- Lo que sigue faltando de ese relevamiento, por orden de valor: los articulos
+  del decreto 295/89, los decretos promulgatorios de la ley 5841 de Mendoza y
+  de la 6147 de San Juan, los boletines provinciales de Santiago del Estero
+  (abril de 1991) y La Rioja (mayo de 1991), y las hemerotecas de diarios
+  provinciales.
 
 ## Para la próxima que se toque la rueda
 
@@ -25,6 +35,56 @@ piscis. Los escribe Seba. Ojo con dos cosas cuando se encienda: el texto es el
 signo en la **cúspide** de cada casa (no en qué casa cae un planeta), y la
 página es por casa (`/carta-natal/casas/casa-N/`), no por signo, así que el
 enlace es más grueso que el texto.
+
+---
+
+# Lo que salió en v1.25.2 (2026-12-01)
+
+**Fuentes primarias de los husos de Argentina 1988-1993.** Un barrido de
+normativa oficial (SAIJ, InfoLEG, Boletín Oficial) dejó en claro que el
+horario de verano de esos años se apoya en **cuatro decretos nacionales** --
+1749/88, 295/89, 1074/89 y 2097/93 -- y que **ninguno de los cuatro nombra una
+sola provincia**. O sea que cada -04 de 1991 es un apartamiento provincial que
+necesita prueba a nivel provincia, y lo mismo vale para la tabla del Servicio
+de Hidrografía Naval, que en toda su extensión tiene una única salvedad
+provincial (la nota al pie de 2009).
+
+Con eso se auditaron nuestras propias correcciones, y aparecieron **tres
+errores de una hora, los tres en Catamarca**:
+
+- del 21/10/1990 al 11/11/1990 los relojes marcaban -02 y damos -03 (la ley
+  provincial 4579 empieza a regir el 11/11),
+- del 3/3/1991 al 5/5/1991 marcaban -04 y damos -03 -- **acá tzdata tenía
+  razón y nuestra corrección lo empeora**,
+- del 20/10/1991 al 10/11/1991 marcaban -02 y damos -03 (decretos-leyes 4638 y
+  4650).
+
+**Ninguna hora cambió**, y es una decisión: la zona de Catamarca también
+cubre Chubut, al que ninguna ley catamarqueña alcanza, así que cambiar el
+huso arreglaría una provincia y rompería la otra -- la misma trampa que le
+estamos señalando a tzdata, ahora en contra nuestra. Lo que se hizo fue
+**avisar en la provincia**: 14 avisos nuevos en `time/avisos.js` (16 en total),
+con dos voces distintas. Donde una norma lo resuelve, el aviso reconoce la
+falla y dice de qué lado está la hora ("sabemos que es una hora menos");
+donde la prensa de la época y el atlas empatan, dice que el dato está en
+disputa y no toca la hora. Cubren Catamarca (cuatro tramos), Santiago del
+Estero, Chaco, Formosa, Corrientes, Salta (dos), San Juan, Jujuy, Tucumán y
+Entre Ríos.
+
+Y en `time/correcciones.js` las fuentes dejaron de ser lecturas de atlas: ahora
+citan decreto, número de Boletín Oficial y página, más el Microsemanario de
+Exactas (UBA) para los dos veranos que documenta la prensa. Cada corrección
+afectada lleva un comentario `OJO, desde el 1/12/2026` con lo que la norma
+confirma y lo que contradice.
+
+**También sale el arreglo de la auditoría del 28/11/2026**: la regla de
+`runtimeCaching` cacheaba todo `firestore.googleapis.com`, y por ahí pasan las
+cartas guardadas, así que los datos de nacimiento que la app se cuida de no
+mandar al servidor quedaban 30 días en el Cache Storage del navegador, afuera
+del botón "borrar" y sin vaciarse al cerrar sesión. La regla quedó acotada a
+`tucarta_config`, que es pública, y `ui/public/limpiar-cache-viejo.js` borra
+una vez lo que ya estaba guardado: acotar la regla no vacía un caché que ya
+existe.
 
 ---
 
