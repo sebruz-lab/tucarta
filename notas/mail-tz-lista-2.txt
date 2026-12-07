@@ -1,5 +1,17 @@
+# Se compone como mensaje NUEVO. Nunca como respuesta a un mail privado:
+# el arrastre de comillas publica lo que no corresponde.
+# Destinatarios: solo los de la linea To:. Ninguna direccion de terceros
+# va escrita en el cuerpo.
+#
+# POSTEADO el 01/12/2026, y mal: se mando como respuesta al mail privado de
+# Alois, asi que el arrastre de comillas de Gmail publico ese mail entero en
+# el archivo de la lista, con su direccion y la de Alejandra Eusebi. El 04/12
+# Alois reclamo. El 06/12 salio el pedido de redaccion a los administradores
+# (ver mail-iana-redaccion.txt) y la disculpa (ver mail-alois-disculpa.txt).
+# El Cc a Alois que estaba escrito aca es parte de lo que indujo el error:
+# se saco. Si hay que escribirle, es un mensaje aparte.
+
 To: tz@iana.org
-Cc: Alois Treindl <[su direccion]>
 Subject: Re: Argentina 1991-1993: America/Argentina/Cordoba groups provinces that kept different time
 
 Hello,

@@ -633,3 +633,69 @@ que adhirieron y a La Pampa y Rio Negro entre las que no. Es el mismo problema
 de `Cordoba` en otra zona.
 
 Nada de esto cambia `time/correcciones.js`.
+
+
+## 9. Cotejo contra el atlas de Astrodienst (06/12/2026)
+
+Alois Treindl nos senalo donde publica Astrodienst sus agregados a tzdata:
+
+    https://github.com/JuDescartes/tzhist/blob/main/tzhist_world.txt
+
+La seccion Argentina del archivo (lineas 3915 y siguientes) tiene **todo
+comentado menos una zona**: para el resto de Argentina adoptan tzdata tal cual.
+Lo unico que agregan de verdad es `Zone America/Argentina/Catamarca2`, con el
+encabezado "need extra zones based on research by Alejandra Eusebi (email
+11-nov-23)" y, sobre la zona, "from Eusebi Catamarca".
+
+Es decir: **la unica provincia argentina donde Astrodienst se aparta de tzdata
+es exactamente la que nos dio los tres errores de una hora.** Y es una fuente
+independiente: su camino es el relevamiento de Eusebi, el nuestro son las leyes
+provinciales.
+
+La zona, como esta publicada:
+
+    Zone America/Argentina/Catamarca2 -4:23:08 - LMT  1894 Oct 31
+                -4:16:48 -    CMT     1920 May
+                -4:00    -    -04     1930 Dec
+                -4:00    Arg  -04/-03 1969 Oct  5
+                -3:00    Arg  -03/-02 1990 Nov  11
+                -3:00    -    -03     1991 Mar  3
+                -4:00    -    -04     1991 May  5
+                -4:00    -    -03     1991 Oct 20
+                -3:00    Arg  -03/-02 1999 Oct  3
+                ...
+
+### Lo que confirma
+
+- **El corte del 11/11/1990.** Las reglas `Arg` corren hasta esa fecha y recien
+  ahi la zona pasa a -03 fijo. O sea: del 21/10 al 11/11/1990 Catamarca estuvo
+  en **-02**, no en -03. Es la fecha de vigencia de la ley 4579, que es el
+  documento que encontramos nosotros. Dos caminos distintos, la misma fecha.
+- **El tramo a -04 del 3/3 al 5/5/1991.** Es el hallazgo que mas importa,
+  porque es donde **tzdata tiene razon y nuestra correccion empeora la hora**.
+  Que dos lecturas independientes caigan en el mismo 5 de mayo le da peso.
+  Confirma ademas, de paso, que el 1991-05-07 del archivo es de La Rioja y San
+  Juan y no de Catamarca -- el error que ya habiamos corregido en la seccion 8.
+
+Vale anotarlo sin adornos: Alois describe el material de Eusebi como "full of
+faults". Puede ser cierto en general; nosotros no tenemos como juzgar el
+conjunto. Pero **en los dos tramos de Catamarca que pudimos documentar con un
+texto legal, la lectura de ella es la que coincide con la ley**.
+
+### Lo que NO confirma, y parece un error de ellos
+
+- El renglon `-4:00 - -03 1991 Oct 20` lleva **desfase -4:00 con etiqueta
+  `-03`**: del 5/5 al 20/10/1991 el huso y la abreviatura se contradicen entre
+  si. Uno de los dos esta mal tipeado.
+- Desde el 20/10/1991 la zona vuelve a las reglas `Arg`, asi que **queda en -02
+  todo el verano 91-92**. Eso contradice a los decretos-leyes catamarquenos
+  4638 y 4650 y a la prensa de la epoca, que ponen la salida del horario de
+  verano el 10/11/1991. Es nuestro tercer hallazgo, y en este no nos acompanan.
+
+### Lo que no cambia
+
+Nada de esto mueve una hora en la calculadora. La razon para no corregir
+Catamarca sigue siendo la misma y es estructural: la zona tambien cubre Chubut,
+al que ninguna ley catamarquena alcanza. Lo que el cotejo agrega es una
+**segunda fuente independiente** para dos de los tres avisos que ya estan
+puestos, y eso es exactamente lo que faltaba para poder defenderlos.
