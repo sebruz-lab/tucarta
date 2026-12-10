@@ -82,3 +82,23 @@ No construir nada de las etapas 2 a 4 todavía, pero la arquitectura no tiene qu
 - `npm test`: tests (Vitest).
 - `npm run dev`: servidor local.
 - `npm run build`: genera `dist/`.
+
+## Notas de trabajo
+
+**Viven en `C:/dev/tucarta-notas`, fuera de este repo, y hay que leerlas antes
+de tocar los husos de Argentina.** Este repo es **publico**, asi que las notas
+se sacaron de aca el 10/12/2026: nombran a terceros y guardan correspondencia
+en curso, y nada de eso necesita publicarse. `.gitignore` tiene `notas/` para
+que recrear la carpeta no publique nada por descuido.
+
+Que hay ahi:
+- `husos-fuentes-primarias.md`: el relevamiento de decretos y leyes
+  provinciales de 1988-1993, con el articulado transcripto. **Es la fuente de
+  por que la calculadora corrige lo que corrige**, y la seccion 10 tiene el
+  camino pendiente: partir Chubut a `America/Argentina/ComodRivadavia`, que ya
+  existe como `Link`.
+- `pendientes.md`: lo pedido y no hecho, y lo que salio en cada version.
+- `mail-*.txt`: el intercambio con la lista `tz@iana.org` y con Astrodienst.
+  Cada uno arranca con la regla de composicion, que **no es decorativa**: un
+  mail a una lista publica se escribe de cero, nunca respondiendo a uno
+  privado.

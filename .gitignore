@@ -4,9 +4,7 @@ dist/
 *.log
 ui/public/lugares/
 
-# Correspondencia en curso: no va al repo, que es publico.
-# El 01/12/2026 un posteo a la lista tz publico un mail privado en el
-# archivo de IANA; versionar los borradores de la reparacion seria
-# publicar otro puntero al mismo mensaje. Quedan solo en disco.
-notas/mail-alois-disculpa.txt
-notas/mail-iana-redaccion.txt
+# Las notas de trabajo NO van al repo, que es publico: viven en
+# C:/dev/tucarta-notas (ver la seccion "Notas de trabajo" de CLAUDE.md).
+# Esta regla esta para que recrear la carpeta aca no publique nada.
+notas/
