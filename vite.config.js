@@ -30,8 +30,8 @@ export default defineConfig({
                 start_url: '/cartas/',
                 scope: '/cartas/',
                 display: 'standalone',
-                background_color: '#f6f9f6',
-                theme_color: '#f6f9f6',
+                background_color: '#ffffff',
+                theme_color: '#ffffff',
                 lang: 'es',
                 icons: [
                     { src: 'icono-192.png', sizes: '192x192', type: 'image/png' },

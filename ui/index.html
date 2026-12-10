@@ -47,7 +47,11 @@
 }
 </script>
 
-<link rel="icon" type="image/x-icon" href="/img/favicon.ico">
+<link rel="icon" href="/cartas/favicon.ico" sizes="32x32">
+<!-- iOS ignora el manifest para el icono: sin esta linea el iPhone guarda
+     una captura de la pagina por mas perfecto que este el manifest. -->
+<link rel="apple-touch-icon" href="/cartas/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Cartas">
 <link rel="preload" href="/cartas/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./tucarta.css">
 
@@ -62,6 +66,15 @@
 </script>
 </head>
 <body>
+<!-- El tema claro, antes de la primera pintura. Sin esto la pagina se pinta
+     oscura (los tokens de :root) y recien despues salta a claro cuando corre
+     app.js, que es un modulo. El catch pone la clase igual: si localStorage no
+     esta disponible, el default sigue siendo claro, que es lo que queremos. -->
+<script>
+try {
+    if (localStorage.getItem('tucarta:tema') !== 'oscuro') document.body.classList.add('tema-claro');
+} catch { document.body.classList.add('tema-claro'); }
+</script>
 
 <header class="cabecera">
     <button type="button" class="marca" id="boton-menu" aria-expanded="false" aria-controls="menu-sitio">Seba Bru</button>
