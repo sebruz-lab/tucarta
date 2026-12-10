@@ -47,8 +47,11 @@ No construir nada de las etapas 2 a 4 todavía, pero la arquitectura no tiene qu
   - Siempre se muestra el huso base y el horario de verano aplicados, por separado, y se pueden corregir a mano.
   - Antes de 1970 (en cualquier país) la base IANA es imprecisa: aviso de que el huso es tentativo.
   - Horas ambiguas o inexistentes por cambio de hora: se avisa y se deja elegir.
-- **Lugares:** índice estático propio armado desde GeoNames (CC-BY): `AR.txt` completo más `cities1000` para el mundo, en fragmentos por prefijo. Respaldo: coordenadas y zona a mano.
-- **Privacidad:** los datos de nacimiento nunca van al servidor. Solo la última carta en `localStorage`, con botón "borrar".
+- **Lugares:** índice estático propio armado desde GeoNames (CC-BY): `AR.txt` completo más `cities1000` para el mundo, en fragmentos por prefijo.
+  - **Respaldo en vivo desde el 10/12/2026:** cuando el índice no encuentra nada, el buscador le pregunta a GeoNames por la function `buscarLugar` del sitio (`conectarBuscador(..., { respaldo })`, con espera de 350 ms y caché en memoria). Es lo único que la calculadora manda a un servidor, y va sólo el texto del campo de lugar. Antes de esa fecha la calculadora no lo usaba y los formularios del sitio sí: si algún día hay que volver atrás, es sacar el cuarto argumento de las cinco llamadas.
+  - El CORS de esa function sólo acepta `sebabru.com` y los dos dominios de Firebase, así que **en `npm run dev` y en `npm run preview` el respaldo no responde**: el buscador se queda con el índice, que es su modo degradado.
+  - Último respaldo, siempre: cargar las coordenadas y la zona a mano.
+- **Privacidad:** los datos de nacimiento nunca van al servidor. Solo la última carta en `localStorage`, con botón "borrar". La única excepción es el **nombre del lugar** cuando el índice no lo tiene y hay que preguntarle a GeoNames (ver Lugares): va el texto del campo, sin nombre, fecha ni hora. Está dicho en la nota del pie del formulario y en la (i) de "Cómo calculamos las cartas".
   - Van al **fragmento** de la URL (`#carta=`, `#hoja=`) sólo cuando alguien lo elige: la casilla "Incluir el enlace que abre
     esta carta ya calculada" de la ventana de compartir, el formulario de `/tu-identidad-en-el-cielo` y el PDF que sale por
     mail. El fragmento no viaja al servidor (no queda en ningún log de acceso), pero sí queda en el chat de quien lo recibe.

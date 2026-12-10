@@ -5,7 +5,7 @@
 // cuadratura, trigono, quincuncio, oposicion). En modulo 45, los multiplos
 // de 45° (los tensos); en modulo 90, conjuncion, cuadratura y oposicion.
 
-import { PUNTOS, ASPECTOS } from './config.js';
+import { PUNTOS, PUNTOS_OPCIONALES, ASPECTOS } from './config.js';
 import { flagsDe } from './chart.js';
 import { biseccion } from './raices.js';
 
@@ -31,8 +31,13 @@ export function efemeridesGraficas(swe, { natal, desde, hasta, modulo = 30, plan
     const cruces = [];
 
     for (const id of planetas) {
-        const p = PUNTOS.find((x) => x.id === id);
-        if (!p) continue;
+        // Tambien los opcionales (Sedna, Eris, los asteroides), que entran
+        // al grafico si estan prendidos en la carta. Los derivados (Nodo
+        // Sur, Tierra, Parte de Fortuna) no tienen `swe` y caen en el
+        // `continue`, que es lo que hace que un id que no se puede
+        // calcular no rompa el dibujo.
+        const p = [...PUNTOS, ...PUNTOS_OPCIONALES].find((x) => x.id === id);
+        if (!p || p.swe == null) continue;
         const lon = (jd) => swe.calc(jd, p.swe, flagsDe(p.swe)).lon;
         const lons = Array.from({ length: dias + 1 }, (_, k) => lon(inicio + k));
         lineas.push({ id, lons: lons.map((l) => Math.round(l * 1e4) / 1e4) });

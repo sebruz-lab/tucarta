@@ -193,7 +193,8 @@ try {
         <button type="button" class="boton-texto" data-imp="cerrar">Cancelar</button>
     </dialog>
 
-    <h2 id="titulo-calcular" class="titulo-calcular" hidden>Calculá una nueva carta</h2>
+    <h2 id="titulo-calcular" class="titulo-calcular" hidden>Calculá una nueva carta<button type="button" class="boton-info" data-info="como-calculamos"
+        title="Cómo calculamos las cartas" aria-label="Cómo calculamos las cartas">i</button></h2>
 
     <dialog id="ventana-anexo" class="ventana-cuenta ventana-anexo" aria-labelledby="titulo-anexo">
         <button type="button" class="cerrar" data-anexo="cerrar" aria-label="Cerrar">×</button>
@@ -402,7 +403,8 @@ try {
             <input type="file" id="archivo-cartas" accept=".txt,.dat,.csv,text/plain" multiple hidden>
             <p class="nota" id="nota-importar" role="status" hidden></p>
         </div>
-        <p class="nota privacidad">La carta se calcula en tu navegador: tus datos no salen de tu dispositivo, salvo las cartas que guardes en tu cuenta.</p>
+        <p class="nota privacidad">La carta se calcula en tu navegador: tus datos no salen de tu dispositivo, salvo las cartas que guardes en tu cuenta y el nombre del lugar, cuando hay que buscarlo afuera.<button type="button" class="boton-info" data-info="como-calculamos"
+            title="Cómo calculamos las cartas" aria-label="Cómo calculamos las cartas">i</button></p>
     </form>
 
     <!-- El cielo de este momento, al entrar: la rueda la arma app.js. -->
@@ -639,7 +641,8 @@ try {
         </div>
 
         <details class="huso" id="huso">
-            <summary>Huso horario usado</summary>
+            <summary>Huso horario usado<button type="button" class="boton-info" data-info="husos"
+                title="De dónde sale el huso horario" aria-label="De dónde sale el huso horario">i</button></summary>
             <div id="advertencia-huso" class="advertencia" role="alert" hidden></div>
             <div id="huso-contenido"></div>
         </details>

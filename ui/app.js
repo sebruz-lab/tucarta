@@ -20,7 +20,7 @@ import { CONFIG_POR_DEFECTO } from './config.js';
 import { evento } from './analytics.js';
 import { NOMBRE_PUNTO, NOMBRE_ASPECTO, NOMBRE_SIGNO, gradoMin, orbeTexto, escapar, utcTexto, duracionTexto, coordTexto } from './textos.js';
 import { ENGRANAJE, PERILLAS, COMPLETA, COMPARTIR, INSTALAR } from './iconos.js';
-import { SISTEMAS_CASAS, PUNTOS, ANGULOS } from '../engine/config.js';
+import { SISTEMAS_CASAS, PUNTOS, PUNTOS_OPCIONALES, ANGULOS, enLaCarta } from '../engine/config.js';
 import { casaDe } from '../engine/chart.js';
 import { almacenLocal, igualQue } from './miscartas.js';
 import { imagenCarta, imagenEfemerides, entregarImagen, compartirImagen, ENLACE_COMPARTIR } from './descarga.js';
@@ -41,6 +41,7 @@ import { montarInstalar, prepararAviso, senal, abrirVentanaInstalar, estaInstala
 import { leerArchivoCartas, textoDeArchivo, completarLugares } from './importar.js';
 import { buscar as buscarLugar } from './form.js';
 import { TIPOS, buscarEnLista } from './miscartas.js';
+import { claveDeCarta, lugarDe, conLugar } from './lugarcarta.js';
 import {
     PASOS, PASO_POR_DEFECTO, VELOCIDADES, VELOCIDAD_POR_DEFECTO,
     momentoLocal, fechaDeMomento as fechaDeTransito, avanzar, textoMomento, horaValida
@@ -104,14 +105,51 @@ const calcularEnWorker = (pedido) => new Promise((resolve, reject) => {
 const form = $('#datos');
 const formPareja = $('#form-pareja');
 const formEditar = $('#form-editar');
+// Cuando el indice propio no tiene el lugar, se le pregunta a GeoNames
+// por la misma function que usan los formularios del sitio. Es lo UNICO
+// que la calculadora manda a un servidor, y solo cuando el indice no
+// encontro nada: va el texto del campo de lugar, y nada mas (ni el
+// nombre, ni la fecha, ni la hora).
+const URL_RESPALDO_LUGARES = 'https://us-central1-sebabru-e5563.cloudfunctions.net/buscarLugar';
+const cacheRespaldo = new Map();
+const respaldoDeLugares = (input, lista) => async (texto) => {
+    const clave = texto.trim().toLowerCase();
+    if (clave.length < 3) return [];
+    if (cacheRespaldo.has(clave)) return cacheRespaldo.get(clave);
+    lista.innerHTML = '<li class="sin-resultados" role="presentation">Buscando…</li>';
+    lista.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    // GeoNames da 1.000 consultas por hora para todo el sitio, asi que no
+    // se va a la red en cada tecla: se espera a que la mano frene. El
+    // buscador ya espero 150 ms antes de mirar el indice.
+    await new Promise((listo) => setTimeout(listo, 350));
+    if (input.value.trim().toLowerCase() !== clave) return [];
+    try {
+        const r = await fetch(`${URL_RESPALDO_LUGARES}?q=${encodeURIComponent(clave)}`);
+        if (!r.ok) return [];
+        const lugares = (await r.json()).lugares || [];
+        cacheRespaldo.set(clave, lugares);
+        return lugares;
+    } catch {
+        // Sin red, o la cuota agotada: queda el indice y las coordenadas
+        // a mano, que es como funcionaba antes de tener respaldo.
+        return [];
+    }
+};
+const conRespaldo = (input, lista) => ({ respaldo: respaldoDeLugares(input, lista) });
+
 let lugarElegido = null;
-conectarBuscador($('#lugar'), $('#sugerencias'), (l) => { lugarElegido = l; });
+conectarBuscador($('#lugar'), $('#sugerencias'), (l) => { lugarElegido = l; },
+    conRespaldo($('#lugar'), $('#sugerencias')));
 let lugarRS = null;
-conectarBuscador($('#lugar-rs'), $('#sugerencias-rs'), (l) => { lugarRS = l; });
+conectarBuscador($('#lugar-rs'), $('#sugerencias-rs'), (l) => { lugarRS = l; },
+    conRespaldo($('#lugar-rs'), $('#sugerencias-rs')));
 let lugarPareja = null;
-conectarBuscador($('#lugar-pareja'), $('#sugerencias-pareja'), (l) => { lugarPareja = l; });
+conectarBuscador($('#lugar-pareja'), $('#sugerencias-pareja'), (l) => { lugarPareja = l; },
+    conRespaldo($('#lugar-pareja'), $('#sugerencias-pareja')));
 let lugarEditar = null;
-conectarBuscador($('#lugar-editar'), $('#sugerencias-editar'), (l) => { lugarEditar = l; });
+conectarBuscador($('#lugar-editar'), $('#sugerencias-editar'), (l) => { lugarEditar = l; },
+    conRespaldo($('#lugar-editar'), $('#sugerencias-editar')));
 // Al cargar las coordenadas a mano hay que elegir la zona horaria. Se
 // arranca con la del dispositivo, que suele ser la correcta y evita que
 // alguien de otro pais deje Buenos Aires sin darse cuenta. No se consulta
@@ -352,9 +390,11 @@ function modoDelFormulario() {
     if (estado.modo === 'transitos' || esDRT(estado.modo) || esMomento(estado.modo)) estado.transito = transitoDelFormulario();
     if (estado.modo === 'calendario') estado.calendario = { desde: transitoDelFormulario().fecha };
     if (estado.modo === 'efemerides') estado.efemerides = { anio: Number(transitoDelFormulario().fecha.slice(0, 4)) };
-    if (esRS(estado.modo)) estado.revolucion = { anio: null, lugar: lugarRS };
+    // El lugar no se siembra: sale del que quedo pegado a esta carta, y lo
+    // que se eligio en el campo de aca arriba se pega abajo, en el submit.
+    if (esRS(estado.modo)) estado.revolucion = { anio: null, lugar: null };
     if (esPR(estado.modo)) estado.progresion = { fecha: transitoDelFormulario().fecha, hora: HORA_PR_POR_DEFECTO };
-    if (esRL(estado.modo)) estado.reubicacion = { lugar: lugarRS };
+    if (esRL(estado.modo)) estado.reubicacion = { lugar: null };
     if (esLN(estado.modo)) estado.lunacion = { referencia: transitoDelFormulario() };
     if (esLNP(estado.modo)) estado.lunacionProgresada = { cual: esLNPpre(estado.modo) ? 'prenatal' : 'actual', salto: 0 };
 }
@@ -373,6 +413,9 @@ form.addEventListener('submit', async (e) => {
     mostrarError('');
     modoDelFormulario();
     estado.datos = datos;
+    // El lugar del campo de arriba es para la carta que se esta
+    // calculando: se le pega, y no lo hereda ninguna otra.
+    if (lugarRS && (esRS(estado.modo) || esRL(estado.modo))) pegarLugar(esRL(estado.modo) ? 'rl' : 'rs', lugarRS);
     estado.seleccion = [];
     await calcular({ nueva: true });
 });
@@ -916,8 +959,12 @@ $('.buscar-completa').addEventListener('keydown', (e) => {
     e.preventDefault();
     $('.lista-completa .coincide button')?.click();
 });
+// Escape cierra de adentro hacia afuera: primero suelta los planetas
+// elegidos y, si no hay ninguno, sale de pantalla completa.
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && $('.figura-rueda').classList.contains('completa')) pantallaCompleta(false);
+    if (e.key !== 'Escape') return;
+    if (soltarSeleccion()) return;
+    if ($('.figura-rueda').classList.contains('completa')) pantallaCompleta(false);
 });
 window.addEventListener('resize', acomodarLuego);
 document.fonts?.ready.then(acomodarLuego);
@@ -940,8 +987,10 @@ conectarBuscador($('#lugar-rs-nuevo'), $('#sugerencias-rs-nuevo'), async (l) => 
     if (ahora) guardarLugarAhora(l);
     else {
         (rl ? estado.reubicacion : estado.revolucion).lugar = l;
-        lugarRS = l;
-        $('#lugar-rs').value = descripcionLugar(l);
+        // Queda pegado a esta carta y a esta vista. Antes se escribia en
+        // la variable del formulario, y de ahi se lo llevaba puesto la
+        // carta que se abriera despues.
+        pegarLugar(rl ? 'rl' : 'rs', l);
     }
     $('#lugar-rs-nuevo').value = '';
     $('#panel-lugar-rs').hidden = true;
@@ -949,7 +998,7 @@ conectarBuscador($('#lugar-rs-nuevo'), $('#sugerencias-rs-nuevo'), async (l) => 
     await (ahora ? calcularCartaDelMomento() : rl ? calcularReubicacion() : calcularRevolucionSolar());
     pintar();
     $('.figura-rueda').scrollIntoView({ block: 'start', behavior: 'smooth' });
-});
+}, conRespaldo($('#lugar-rs-nuevo'), $('#sugerencias-rs-nuevo')));
 
 // El "?" de al lado de "¿Dónde naciste?": abre y cierra la ayuda.
 document.addEventListener('click', (e) => {
@@ -1260,7 +1309,7 @@ async function aplicarModo(modo) {
             : esAhora(modo) ? 'astros_ahora_vista' : 'transitos_draconicos_vista', {});
     }
     if (esRS(modo)) {
-        estado.revolucion ||= { anio: null, lugar: lugarRS };
+        estado.revolucion ||= { anio: null, lugar: null };
         await calcularRevolucionSolar();
         evento('revolucion_vista', { sola: esSola(modo) });
     }
@@ -1269,7 +1318,7 @@ async function aplicarModo(modo) {
         evento('progresion_vista', { sola: esSola(modo) });
     }
     if (esRL(modo)) {
-        estado.reubicacion ||= { lugar: lugarRS };
+        estado.reubicacion ||= { lugar: null };
         await calcularReubicacion();
         evento('relocalizada_vista', {});
     }
@@ -1380,7 +1429,7 @@ async function calcularAnillo(cual) {
             estado.progresion?.resultado?.aspectosNatal);
     }
     if (cual === 'revolucion') {
-        estado.revolucion ||= { anio: null, lugar: lugarRS };
+        estado.revolucion ||= { anio: null, lugar: null };
         await calcularRevolucionSolar();
         return instantaneaAnillo(cual, estado.revolucion?.resultado?.carta,
             estado.revolucion?.resultado?.aspectosNatal);
@@ -1466,7 +1515,7 @@ function detalleAnillo(anillo, natal, id) {
 // Ascendente, el Medio Cielo y las casas; los planetas quedan iguales).
 async function calcularReubicacion() {
     estado.reubicacion ||= { lugar: null };
-    const l = estado.reubicacion.lugar || estado.datos.lugar;
+    const l = estado.reubicacion.lugar || lugarPegado('rl') || estado.datos.lugar;
     await cargarZona(l?.zona);
     const o = estado.tz.opciones[estado.datos.eleccion] || estado.tz.opciones[0];
     try {
@@ -1479,8 +1528,36 @@ async function calcularReubicacion() {
 
 // La hora del nacimiento en el lugar de la relocalizacion.
 function momentoReubicacionLocal() {
-    const lugar = estado.reubicacion.lugar || estado.datos.lugar;
+    const lugar = estado.reubicacion.lugar || lugarPegado('rl') || estado.datos.lugar;
     return { ...momentoEn(estado.carta.meta.jd, lugar), lugar };
+}
+
+// ---------- El lugar de la revolucion y de la relocalizada ----------
+//
+// Queda pegado a cada carta, en este dispositivo. Antes era una variable
+// sola: elegir Barcelona para la revolucion de una persona y abrir
+// despues la carta de otra calculaba la revolucion de esa otra en
+// Barcelona, sin que nadie lo hubiera pedido.
+//
+// No se guarda con la carta ni va a la nube: no es un dato del nacimiento
+// sino como se la esta mirando. Y sin lugar pegado se usa el de
+// nacimiento, que es lo que los dos calculos ya hacian.
+const CLAVE_LUGARES = 'tucarta:lugares-carta';
+// La clave de cada carta, la lectura y el recorte viven en
+// ui/lugarcarta.js, que tiene sus tests. Aca queda el dispositivo.
+function lugaresPegados() {
+    try {
+        const v = JSON.parse(localStorage.getItem(CLAVE_LUGARES));
+        return v && typeof v === 'object' ? v : {};
+    } catch {
+        return {};
+    }
+}
+const lugarPegado = (cual, datos = estado.datos) =>
+    lugarDe(lugaresPegados(), claveDeCarta(datos), cual);
+function pegarLugar(cual, lugar, datos = estado.datos) {
+    const todos = conLugar(lugaresPegados(), claveDeCarta(datos), cual, lugar);
+    try { localStorage.setItem(CLAVE_LUGARES, JSON.stringify(todos)); } catch {}
 }
 
 // Donde esta la persona para "Los astros ahora": lo que haya elegido en
@@ -1944,7 +2021,7 @@ formEditar.addEventListener('submit', async (e) => {
 
 async function calcularRevolucionSolar() {
     estado.revolucion ||= { anio: null, lugar: null };
-    const l = estado.revolucion.lugar || estado.datos.lugar;
+    const l = estado.revolucion.lugar || lugarPegado('rs') || estado.datos.lugar;
     await cargarZona(l?.zona);
     try {
         estado.revolucion.resultado = await calcularEnWorker({
@@ -1963,7 +2040,7 @@ async function calcularRevolucionSolar() {
 
 // Momento de la revolucion en la hora del lugar del cumpleanios.
 function momentoRevolucionLocal() {
-    const lugar = estado.revolucion.lugar || estado.datos.lugar;
+    const lugar = estado.revolucion.lugar || lugarPegado('rs') || estado.datos.lugar;
     return { ...momentoEn(estado.revolucion.resultado.jd, lugar), lugar };
 }
 
@@ -2779,7 +2856,19 @@ $('#calendario').addEventListener('click', async (e) => {
 
 // Lo elegido (periodo, modulo, planetas y puntos) queda en el dispositivo.
 const EF_POR_DEFECTO = { anios: 2, modulo: 30, transitan: TRANSITAN_EFEMERIDES, natales: null };
-const PUNTOS_EF = PUNTOS.filter((p) => p.id !== 'luna'); // la Luna da la vuelta al modulo cada dos dias
+// Que puntos se pueden elegir. Son funciones y no constantes porque los
+// opcionales (Ceres a Sedna, el Nodo Sur, la Tierra, la Parte de Fortuna)
+// dependen de lo que este prendido en Ajustes -> Puntos de la carta: lo
+// que no esta en la carta no tiene linea natal que dibujar.
+// La Luna no transita aca: da la vuelta al modulo cada dos dias.
+const extrasDeLaCarta = () => PUNTOS_OPCIONALES.filter((p) => enLaCarta(estado.ajustes, p.id));
+// En transito solo los que tienen cuerpo que pedirle a la efemeride. El
+// Nodo Sur, la Tierra y la Parte de Fortuna son puntos derivados (y la
+// Fortuna sale de las casas, que en un transito no existen): van como
+// linea natal y no como linea en transito.
+const puntosEfTransitan = () => [...PUNTOS, ...extrasDeLaCarta().filter((p) => p.swe != null)]
+    .filter((p) => p.id !== 'luna');
+const puntosEfNatales = () => [...PUNTOS, ...extrasDeLaCarta(), ...ANGULOS];
 let ef = { ...EF_POR_DEFECTO };
 try { ef = { ...EF_POR_DEFECTO, ...JSON.parse(localStorage.getItem('tucarta:efemerides') || '{}') }; } catch {}
 const guardarEf = () => { try { localStorage.setItem('tucarta:efemerides', JSON.stringify(ef)); } catch {} };
@@ -2792,10 +2881,18 @@ function periodoEfemerides() {
 
 async function calcularEfemerides() {
     const { desde, hasta } = periodoEfemerides();
+    // Lo guardado en el dispositivo puede traer un punto opcional que
+    // despues se apago en los ajustes: se filtra contra lo que hay hoy.
+    const puedenTransitar = new Set(puntosEfTransitan().map((p) => p.id));
+    const planetas = ef.transitan.filter((id) => puedenTransitar.has(id));
     try {
         estado.efemerides.datos = await calcularEnWorker({
             tipo: 'efemerides', natal: estado.carta, desde, hasta,
-            modulo: ef.modulo, planetas: ef.transitan, natales: ef.natales
+            modulo: ef.modulo, planetas, natales: ef.natales,
+            // Los ajustes van para que el worker baje la efemeride de
+            // Sedna o de Eris si alguno de los dos entro al grafico:
+            // asegurarEfemerides() mira justamente ajustes.puntos.
+            ajustes: estado.ajustes
         });
     } catch (err) {
         console.error(err);
@@ -2818,9 +2915,17 @@ function pintarEfemerides() {
     $('#ef-subtitulo').textContent = [estado.datos.nombre, 'Tránsitos geocéntricos', `módulo ${ef.modulo}°`].filter(Boolean).join(' · ');
     $('#ef-anios').value = String(ef.anios);
     $('#ef-modulo').value = String(ef.modulo);
-    $('#ef-transitan').innerHTML = PUNTOS_EF.map((p) => casilla('t', p.id, NOMBRE_PUNTO[p.id] || p.nombre, ef.transitan.includes(p.id))).join('');
-    const natales = [...PUNTOS, ...ANGULOS];
-    $('#ef-natales').innerHTML = natales.map((p) => casilla('n', p.id, NOMBRE_PUNTO[p.id] || p.nombre, !ef.natales || ef.natales.includes(p.id))).join('');
+    // Los opcionales apagados no se listan: el renglon de abajo lleva a
+    // prenderlos, que es donde se decide si entran en la carta.
+    const faltan = PUNTOS_OPCIONALES.length - extrasDeLaCarta().length;
+    const masPuntos = faltan
+        ? `<p class="nota ef-mas-puntos">Para sumar otros puntos (${faltan} apagados), prendelos en `
+            + '<button type="button" data-accion="abrir-ajustes" data-seccion="ajustes-puntos">Puntos de la carta</button>.</p>'
+        : '';
+    $('#ef-transitan').innerHTML = puntosEfTransitan()
+        .map((p) => casilla('t', p.id, NOMBRE_PUNTO[p.id] || p.nombre, ef.transitan.includes(p.id))).join('') + masPuntos;
+    $('#ef-natales').innerHTML = puntosEfNatales()
+        .map((p) => casilla('n', p.id, NOMBRE_PUNTO[p.id] || p.nombre, !ef.natales || ef.natales.includes(p.id))).join('') + masPuntos;
     $('#ef-grafico').innerHTML = dibujarEfemerides(e, { hoy: jdDeFecha(new Date()) });
     pintarDetalleEf();
 }
@@ -2929,7 +3034,10 @@ $('#efemerides').addEventListener('change', async (e) => {
         ef.transitan = [...document.querySelectorAll('[data-ef-t]:checked')].map((c) => c.dataset.efT);
     } else if (t.dataset.efN) {
         const marcados = [...document.querySelectorAll('[data-ef-n]:checked')].map((c) => c.dataset.efN);
-        ef.natales = marcados.length === PUNTOS.length + ANGULOS.length ? null : marcados;
+        // `null` significa "todos": se compara contra la lista que se esta
+        // mostrando, que crece con los opcionales prendidos. Con el numero
+        // fijo de antes, un extra prendido hacia que nunca diera "todos".
+        ef.natales = marcados.length === puntosEfNatales().length ? null : marcados;
     } else return;
     const abierto = $('.ef-ajustes').open;
     await recalcularEfemerides();
@@ -3038,13 +3146,30 @@ function elegirPunto(id, sumar = false) {
     pintarRueda();
 }
 
+// Soltar todo lo elegido. El estado se limpia a mano en muchos lados
+// (cambiar de carta, de vista, de lugar), pero ahi lo que sigue es un
+// `pintar()` entero; esto es el gesto de la rueda y solo repinta la rueda.
+function soltarSeleccion() {
+    if (!estado.seleccion.length) return false;
+    estado.seleccion = [];
+    pintarRueda();
+    return true;
+}
+
 // El + de la rueda: mientras esta prendido, cada toque suma al grupo.
 let sumando = false;
 const conSumar = (e) => sumando || e.ctrlKey || e.metaKey || e.shiftKey;
 
+// Tocar un planeta lo elige; tocar el vacio suelta todo. El cuadro del
+// SVG cubre todo el aire alrededor del circulo (`.fondo-rueda` no recibe
+// clicks), asi que "picar afuera de la rueda" cae aca. A proposito no es
+// un listener en `document`: ahi tocar el engranaje de ajustes o el boton
+// de pantalla completa apagaria la seleccion, que no es lo que se pidio.
+// El modo + no se apaga: queda prendido para armar otro grupo.
 $('#rueda').addEventListener('click', (e) => {
     const g = e.target.closest('[data-punto]');
     if (g) elegirPunto(g.dataset.punto, conSumar(e));
+    else soltarSeleccion();
 });
 $('#rueda').addEventListener('keydown', (e) => {
     const g = e.target.closest('[data-punto]');
@@ -3069,15 +3194,89 @@ const INFOS = {
             aspectos que hacen entre ellos. Los demás quedan apagados.</p>
             <p class="nota">En la computadora es lo mismo con ctrl (o cmd en Mac) mientras hacés clic,
             sin tocar el +. Para volver a uno solo, apagá el + y tocá cualquier planeta.</p>`
+    },
+    'como-calculamos': {
+        titulo: 'Cómo calculamos las cartas',
+        cuerpo: `<p>Las posiciones las calcula <strong>Swiss Ephemeris</strong> (versión 2.10.03),
+            la misma biblioteca que usan los programas de escritorio y las páginas habituales,
+            compilada para que corra <strong>dentro de tu navegador</strong>: tus datos de
+            nacimiento no viajan a ningún servidor.</p>
+            <p>El Sol, la Luna, los planetas, el Nodo Norte verdadero y la Luna Negra media salen
+            del modelo analítico de <strong>Moshier</strong>, que no necesita archivos. Quirón y
+            los asteroides salen de las efemérides de Swiss Ephemeris, y Sedna y Eris traen la
+            suya, que se baja recién cuando los prendés.</p>
+            <p>El Zodíaco es <strong>tropical</strong>, y el sistema de casas es
+            <strong>Placidus</strong> por defecto (en los ajustes están Koch, Iguales, Enteras,
+            Regiomontanus, Campanus y Porfirio).</p>
+            <p>Cada cambio se compara contra cartas calculadas en <strong>Solar Fire</strong>, y
+            la prueba falla si alguna posición o alguna cúspide se corre más de
+            <strong>un minuto de arco</strong>. La diferencia que conocemos y aceptamos es el
+            Nodo verdadero, donde Moshier puede irse hasta unos 47 segundos de arco: entra en la
+            tolerancia y nos ahorra 1,3 MB de descarga.</p>
+            <p>Los lugares salen de un índice propio armado desde <strong>GeoNames</strong>,
+            que viaja con la calculadora: Argentina, Uruguay y España completos, y el resto del
+            mundo con las ciudades de más de mil habitantes. Si lo que buscás no está ahí, le
+            preguntamos a GeoNames en vivo, y ahí va sólo el nombre que escribiste en el campo
+            del lugar. Y si tampoco aparece, podés cargar la latitud y la longitud a mano.</p>
+            <p class="nota">El huso horario tiene su propia explicación, en el panel
+            <em>Huso horario usado</em> que está debajo de la rueda.</p>`
+    },
+    'husos': {
+        titulo: 'De dónde sale el huso horario',
+        cuerpo: `<p>De la <strong>base de husos de IANA</strong> (tzdata), la misma que usan los
+            sistemas operativos, en una versión fija que viaja con la calculadora. De 544 zonas
+            tenemos la historia completa, hora por hora; cada una es un archivo chico que se baja
+            cuando hace falta.</p>
+            <p>Armamos esa base nosotros en vez de preguntarle al navegador porque el navegador
+            dice <em>cuánto</em> hay que corregir y no <em>por qué</em>: no separa el huso de base
+            del horario de verano. Acá se ven los dos por separado, y los dos se pueden corregir
+            a mano. En las zonas que quedaron afuera mostramos sólo el total, que es todo lo que
+            se sabe ahí.</p>
+            <p>Si la hora que cargaste <strong>cayó justo en un cambio de hora</strong>, hay dos
+            lecturas posibles (o ninguna): la calculadora lo avisa y te deja elegir cuál
+            corresponde, y lo elegido queda guardado con la carta.</p>
+            <p><strong>Antes de 1970</strong> la base es menos confiable en todo el mundo: ahí la
+            carta avisa que el huso es tentativo. Si el Ascendente o las casas no te cierran, ese
+            es el primer lugar donde mirar.</p>
+            <p>En unos pocos tramos <strong>corregimos la base</strong>, y la regla es estricta:
+            sólo donde tzdata misma avisa que su dato no está verificado y hay fuentes mejores
+            que la contradicen. Lo que buscamos no es ser fieles a una fuente sino llegar a la
+            hora que marcaban los relojes de verdad. El caso grande es el horario de verano
+            argentino de 1990 a 1993, donde provincia por provincia hicimos pie en la tabla de la
+            hora oficial del Servicio de Hidrografía Naval, el decreto nacional 1074/89 y las
+            leyes provinciales 7992 de Córdoba y 6607 de Salta. Cada corrección está escrita en
+            el código con su fuente.</p>`
     }
 };
+
+// Cualquier emergente se cierra tocando afuera, como ya lo cerraba
+// Escape (eso lo hace <dialog> solo). Un unico listener para los diez:
+// el click del fondo oscuro llega con el <dialog> como target.
+//
+// Dos cuidados. El padding de la ventana tambien reporta el <dialog>, asi
+// que se compara contra su caja: si no, el dedo que cae en el borde de
+// adentro la cierra. Y `detail === 0` es un click que no vino del mouse
+// (Enter sobre un boton, por ejemplo): ahi clientX y clientY son 0, que
+// cae "afuera" de cualquier ventana.
+document.addEventListener('click', (e) => {
+    if (e.detail === 0 || e.target.tagName !== 'DIALOG') return;
+    const d = e.target;
+    const r = d.getBoundingClientRect();
+    const dentro = e.clientX >= r.left && e.clientX <= r.right
+        && e.clientY >= r.top && e.clientY <= r.bottom;
+    if (!dentro) d.close();
+});
 
 const ventanaInfo = $('#ventana-info');
 document.addEventListener('click', (e) => {
     if (e.target.closest('[data-info-cerrar]')) { ventanaInfo.close(); return; }
-    const clave = e.target.closest('[data-info]')?.dataset.info;
+    const boton = e.target.closest('[data-info]');
+    const clave = boton?.dataset.info;
     const a = clave && INFOS[clave];
     if (!a) return;
+    // Un (i) puede vivir adentro de un <summary> (el del panel del huso):
+    // ahi cualquier clic abre y cierra el <details>, asi que se corta.
+    if (boton.closest('summary')) e.preventDefault();
     $('#titulo-info').textContent = a.titulo;
     $('#cuerpo-info').innerHTML = a.cuerpo;
     if (!ventanaInfo.open) ventanaInfo.showModal();
@@ -3644,7 +3843,10 @@ async function abrirGuardada(c, { mismaVista = false, origen = 'lista' } = {}) {
     estado.animacion = null;
     if (mismaVista) {
         form.elements.tipo.value = estado.modo;
+        // Los dos guardan el lugar de la carta anterior: se sueltan, y el
+        // calculo vuelve a leer el que esta pegado a esta.
         estado.revolucion = null;
+        estado.reubicacion = null;
     }
     modoDelFormulario();
     evento('carta_abierta', { origen, pantalla_completa: origen === 'pantalla-completa' });

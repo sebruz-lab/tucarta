@@ -926,8 +926,17 @@ body.sin-scroll { overflow: hidden; }
 /* La (i): mas chica y mas callada que el +, que es el que se usa. Es
    otra clase que `.boton-ayuda`, el "?" del lugar, que ya existia. */
 .boton-info { width: 24px; height: 24px; font-size: 0.85rem; font-style: italic; }
+/* El (i) al lado de un titulo, de una nota o del nombre de un panel: con
+   aire y alineado al medio del renglon, no pegado a la ultima palabra.
+   Es inline-flex, asi que sin esto se apoya en la linea de base. */
+.titulo-calcular .boton-info,
+.nota .boton-info,
+.huso > summary .boton-info { margin-left: 8px; vertical-align: middle; }
 .ventana-info p { margin: 0 0 10px; }
 .ventana-info p:last-child { margin-bottom: 0; }
+/* "Como calculamos" y los husos son textos largos: la ventana crece hasta
+   donde da la pantalla y de ahi scrollea sola. */
+.ventana-info { max-height: calc(100vh - 48px); overflow-y: auto; }
 
 /* Las figuras de aspectos de la carta, debajo de la rueda. Van cerradas
    y se abren a pedido: ahi abajo hay poco lugar. Cada chapa elige sus
@@ -1479,9 +1488,34 @@ body.sin-scroll { overflow: hidden; }
 .cal-fase-creciente { background: linear-gradient(to right, transparent 50%, currentColor 50%); }
 .cal-fase-menguante { background: linear-gradient(to right, currentColor 50%, transparent 50%); }
 
-/* La grilla del mes. Siete columnas iguales; la altura la fija el dia mas
-   cargado, y lo que no entra se pliega en el "+N". */
-.cal-grilla { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 4px; }
+/* La grilla del mes. Siete columnas iguales y todas las cajitas del mismo
+   alto; lo que no entra se pliega en el "+N".
+
+   El ancho minimo es lo que hace que en pantalla chica la grilla se
+   arrastre de costado en vez de desarmarse en una lista: para la lista
+   esta el formato "Dia a dia", que es un boton al lado.
+
+   --cal-renglones es el MISMO numero que el `tope` de grillaMes() en
+   ui/calendarioMes.js, mirado desde el otro lado: uno dice cuantos
+   renglones se pintan y el otro cuanto miden. Si cambia uno, cambia el
+   otro, o la cajita recorta un renglon que nadie plego. */
+.cal-grilla {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    margin-top: 4px;
+    --cal-renglones: 8;
+    --cal-renglon: 16.7px;   /* 0.72rem por 1.45 de line-height */
+    --cal-fijo: 62px;        /* el numero del dia, el "+N" y la linea de la Luna */
+}
+/* La caja de la grilla sale a sangre, como el grafico de las efemerides:
+   la mitad de lo que le sobra a la pantalla sobre la columna de texto.
+   Los controles y los ajustes se quedan en la columna, que son texto. */
+#cal-grilla { overflow-x: auto; }
+@media (min-width: 900px) {
+    #cal-grilla { margin: 0 calc(24px - (100vw - 100%) / 2); }
+}
 .cal-grilla th {
     font-weight: 400;
     font-size: 0.72rem;
@@ -1492,10 +1526,19 @@ body.sin-scroll { overflow: hidden; }
     border-bottom: 1px solid var(--linea);
 }
 .cal-dia {
+    /* La linea de la Luna se cuelga de aca (position: absolute), que es
+       lo que le permite salirse de la cajita sin empujar el alto. */
+    position: relative;
     vertical-align: top;
     border: 1px solid var(--linea);
     padding: 4px 3px 6px;
-    min-height: 90px;
+    height: calc(var(--cal-renglon) * var(--cal-renglones) + var(--cal-fijo));
+}
+/* Lo que no entra se recorta y ya esta plegado en el "+N". La linea de la
+   Luna queda afuera de esta regla a proposito: va siempre entera. */
+.cal-grilla .cal-evs:not(.cal-linea-fase) {
+    max-height: calc(var(--cal-renglon) * var(--cal-renglones));
+    overflow: hidden;
 }
 .cal-dia-vacio { border-color: transparent; }
 /* La celda mide unos 120px: con el glifo a 14 y la hora a 0.82rem el
@@ -1505,11 +1548,34 @@ body.sin-scroll { overflow: hidden; }
 .cal-grilla .cal-carril { font-size: 0.62rem; width: 2.6em; letter-spacing: 0; }
 .cal-grilla .cal-fase { width: 8px; height: 8px; }
 .cal-num { display: block; font-size: 0.95rem; color: var(--texto); margin-bottom: 3px; }
-/* La fase de la Luna: una linea al pie de la celda, siempre en el mismo
-   lugar y vacia los dias que no tienen. Ahi puede envolver sin empujar
-   nada, que es lo que hacia mezclada entre los demas eventos. */
+/* La fase de la Luna: una linea al pie de la cajita, siempre en el mismo
+   lugar y vacia los dias que no tienen. Mezclada entre los demas eventos
+   empujaba la hora encima de los glifos del de al lado. */
 .cal-linea-fase { margin-top: 4px; min-height: 1.1rem; }
-.cal-grilla .cal-linea-fase .cal-ev > button { align-items: flex-start; }
+/* En la grilla va en UNA sola linea y puede pasarse de su cajita: el dato
+   entero ("Luna nueva 20 de tauro, 22:35") no entra en 140px y partirlo en
+   tres renglones es peor que dejarlo correr sobre el pie de la cajita de al
+   lado, que esta vacio. Dos fases en dias seguidos no existen: las cuatro
+   estan a una semana una de otra.
+   `position: absolute` es lo que la saca del flujo (no empuja el alto fijo),
+   `max-content` lo que la deja crecer, y el z-index lo que evita que la tape
+   la cajita siguiente, que se pinta despues. */
+.cal-grilla .cal-linea-fase {
+    position: absolute;
+    left: 3px;
+    bottom: 4px;
+    width: max-content;
+    margin: 0;
+    z-index: 1;
+}
+.cal-grilla .cal-linea-fase .cal-ev > button {
+    width: auto;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+/* Y la hora pegada al grado, no en el borde: el margin-left:auto de
+   .cal-hora es lo que la manda al otro extremo de la cajita. */
+.cal-grilla .cal-linea-fase .cal-hora { margin-left: 4px; }
 .cal-mas {
     margin-top: 3px;
     font: inherit;
@@ -1547,21 +1613,13 @@ body.sin-scroll { overflow: hidden; }
 }
 .cal-dia-agenda .cal-ev > button { font-size: 0.82rem; padding: 3px; }
 
-/* En el celular siete columnas no entran: la grilla se desarma en un dia
-   por renglon, que es la agenda. Sin JavaScript y sin recalcular nada. */
-@media (max-width: 760px) {
-    .cal-grilla, .cal-grilla tbody, .cal-grilla tr, .cal-grilla td { display: block; width: auto; }
-    .cal-grilla thead { display: none; }
-    .cal-grilla .cal-dia-vacio { display: none; }
-    .cal-grilla .cal-dia { border: none; border-bottom: 1px solid var(--linea); padding: 8px 0; }
-    .cal-grilla .cal-dia:not(:has(.cal-ev)) { display: none; }
-    .cal-grilla .cal-num { color: var(--amarillo); font-size: 0.85rem; letter-spacing: 1px; }
-    .cal-grilla .cal-ev > button { font-size: 0.82rem; padding: 3px; gap: 0 5px; }
-    .cal-grilla .cal-ev .icono { width: 15px; height: 15px; }
-    .cal-grilla .cal-carril { font-size: 0.68rem; width: 3.4em; }
-    .cal-grilla .cal-mas { display: none; }
-    .cal-grilla .cal-ocultos { display: block; }
-}
+/* En el celular la grilla NO se desarma: se arrastra de costado, con el
+   ancho minimo de .cal-grilla. Hasta el 10/12/2026 un @media la pasaba a
+   un dia por renglon, que es lo mismo que el formato "Dia a dia" -- y ese
+   sigue estando, a un boton de distancia, para quien prefiera la lista.
+   Lo que se fue con ese bloque: el "+N" vuelve a funcionar en el telefono
+   (abre la ventana del dia, que anda igual ahi) y los renglones de mas ya
+   no se muestran todos. */
 
 
 /* ---------- Descargar y guardar ---------- */
@@ -2360,6 +2418,14 @@ body.sin-scroll { overflow: hidden; }
     body.vista-calendario #cal-periodo { font-size: 12pt; }
     body.vista-calendario .cal-mas { display: none; }
     body.vista-calendario .cal-ocultos { display: block; }
+    /* En papel no hay nada que apretar: la cajita crece, no recorta, y la
+       linea de la Luna vuelve al flujo (no puede pisar a la vecina). */
+    body.vista-calendario .cal-grilla { min-width: 0; }
+    body.vista-calendario .cal-dia { height: auto; }
+    body.vista-calendario .cal-grilla .cal-evs:not(.cal-linea-fase) { max-height: none; overflow: visible; }
+    body.vista-calendario .cal-grilla .cal-linea-fase { position: static; width: auto; margin-top: 4px; }
+    body.vista-calendario .cal-grilla .cal-linea-fase .cal-ev > button { flex-wrap: wrap; white-space: normal; width: 100%; }
+    body.vista-calendario .cal-grilla .cal-linea-fase .cal-hora { margin-left: auto; }
     body.vista-calendario .cal-dia { border-color: #d6d8de; }
     body.vista-calendario .cal-ev > button { font-size: 6.5pt; color: #15151a; }
     body.vista-calendario .cal-hora, body.vista-calendario .cal-carril,

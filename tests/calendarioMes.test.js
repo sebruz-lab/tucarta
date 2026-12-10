@@ -154,6 +154,17 @@ describe('grillaMes', () => {
         expect((html.match(/data-ev="/g) || [])).toHaveLength(7);
     });
 
+    // El tope por omision tiene que seguir siendo el mismo numero que
+    // --cal-renglones en tucarta.css, que es lo que le fija el alto a la
+    // cajita. Si alguien cambia uno solo, esto avisa.
+    it('por omision se pintan 8 renglones y el noveno se pliega', () => {
+        const nueve = Array.from({ length: 9 }, (_, k) => ({ ...ASPECTO_TR, jd: jdLocal(2026, 12, 2, 1 + k, 0) }));
+        const html = grillaMes(nueve, { anio: 2026, mes: 11 });
+        expect(html).toContain('+1 más');
+        const ocho = nueve.slice(0, 8);
+        expect(grillaMes(ocho, { anio: 2026, mes: 11 })).not.toContain('cal-mas');
+    });
+
     it('sin eventos lo dice en vez de dibujar una grilla vacia', () => {
         expect(grillaMes([], { anio: 2026, mes: 11 })).toContain('No hay eventos');
     });

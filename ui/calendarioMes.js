@@ -132,8 +132,13 @@ const VACIO = '<p class="nota">No hay eventos en este período con lo que está 
 
 // La grilla del mes. `tope` es cuantos renglones se ven en cada dia antes
 // de plegar el resto: con la Luna y los nueve aspectos salen quince
-// eventos por dia y la celda no entra en ninguna pantalla.
-export function grillaMes(eventos, { anio, mes, tope = 6, conCarril = false } = {}) {
+// eventos por dia y la cajita no entra en ninguna pantalla.
+//
+// Es el mismo numero que --cal-renglones en tucarta.css, que es lo que le
+// fija el alto a la cajita: aca se decide cuantos renglones se pintan y
+// alla cuanto miden. Cambiar uno sin el otro recorta un renglon que nadie
+// plego, o deja un hueco al pie.
+export function grillaMes(eventos, { anio, mes, tope = 8, conCarril = false } = {}) {
     if (!eventos.length) return VACIO;
     const dias = porDia(eventos);
     const celda = (d) => {
@@ -142,9 +147,11 @@ export function grillaMes(eventos, { anio, mes, tope = 6, conCarril = false } = 
         const lista = dias.get(clave) || [];
         const renglon = ({ ev, i }) => lineaEvento(ev, i, { conCarril });
         // La fase de la Luna va siempre en el mismo lugar: una linea fija
-        // al pie de la celda, vacia los dias que no tienen. Es el renglon
-        // mas largo de todos (lleva la palabra entera) y mezclado con los
-        // demas empujaba la hora encima de los glifos del de al lado.
+        // al pie de la cajita, vacia los dias que no tienen, y NUNCA entra
+        // en el "+N". Es el renglon mas largo de todos (lleva la palabra
+        // entera) y mezclado con los demas empujaba la hora encima de los
+        // glifos del de al lado. En la grilla se pinta en una sola linea,
+        // que se pasa de la cajita si hace falta (ver tucarta.css).
         const fases = lista.filter(({ ev }) => ev.tipo === 'fase');
         const otros = lista.filter(({ ev }) => ev.tipo !== 'fase');
         const ala = otros.slice(0, tope).map(renglon).join('');

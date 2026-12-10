@@ -18,6 +18,9 @@ const separacion = (a, b) => {
 
 beforeAll(async () => {
     swe = await cargarSwe(() => readFileSync(new URL('../ui/public/ephe/seas_18.se1', import.meta.url)));
+    // Sedna trae su propia efemeride: en el navegador la baja el worker
+    // cuando alguien prende el punto, y aca se monta a mano.
+    swe.montar('se90377.se1', readFileSync(new URL('../ui/public/ephe/se90377.se1', import.meta.url)));
     natal = calcularCarta(swe, { utc: { anio: 1984, mes: 3, dia: 1, hora: 16, minuto: 15 }, lat: -34.65, lon: -58.62 });
     desde = diaJuliano(swe, { anio: 2026, mes: 1, dia: 1, hora: 0, minuto: 0 });
     hasta = diaJuliano(swe, { anio: 2028, mes: 1, dia: 1, hora: 0, minuto: 0 });
@@ -29,6 +32,24 @@ describe('efemérides gráficas', () => {
         expect(e.lineas.map((l) => l.id)).toEqual(TRANSITAN_EFEMERIDES);
         expect(e.lineas[0].lons).toHaveLength(e.dias + 1);
         expect(e.natales.map((n) => n.id)).toContain('asc');
+    });
+
+    // Los puntos opcionales (Sedna, Eris, los asteroides) tambien pueden
+    // transitar: en la pantalla aparecen cuando estan prendidos en la
+    // carta, y aca lo que se prueba es que el motor los sepa calcular.
+    it('un punto opcional puede ser una línea en tránsito', () => {
+        const e = efemeridesGraficas(swe, { natal, desde, hasta, planetas: ['sedna', 'pluton'] });
+        expect(e.lineas.map((l) => l.id)).toEqual(['sedna', 'pluton']);
+        expect(e.lineas[0].lons).toHaveLength(e.dias + 1);
+        expect(e.lineas[0].lons.every((x) => Number.isFinite(x))).toBe(true);
+    });
+
+    // El Nodo Sur, la Tierra y la Parte de Fortuna son puntos derivados:
+    // no hay cuerpo que pedirle a la efemeride, asi que no transitan. Lo
+    // que importa es que no rompan el grafico.
+    it('un punto derivado no transita, y no rompe nada', () => {
+        const e = efemeridesGraficas(swe, { natal, desde, hasta, planetas: ['nodosur', 'pluton'] });
+        expect(e.lineas.map((l) => l.id)).toEqual(['pluton']);
     });
 
     it('cada cruce es un aspecto exacto (módulo 30)', () => {
