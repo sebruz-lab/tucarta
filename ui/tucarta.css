@@ -929,6 +929,7 @@ body.sin-scroll { overflow: hidden; }
 /* El (i) al lado de un titulo, de una nota o del nombre de un panel: con
    aire y alineado al medio del renglon, no pegado a la ultima palabra.
    Es inline-flex, asi que sin esto se apoya en la linea de base. */
+.intro h1 .boton-info,
 .titulo-calcular .boton-info,
 .nota .boton-info,
 .huso > summary .boton-info { margin-left: 8px; vertical-align: middle; }

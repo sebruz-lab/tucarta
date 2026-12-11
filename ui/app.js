@@ -3227,6 +3227,11 @@ $('#rueda').addEventListener('keydown', (e) => {
 // No confundir con `data-ayuda`, que es el "?" de al lado del lugar:
 // ese despliega una nota ahi mismo y no abre ninguna ventana.
 const INFOS = {
+    'guia-empezar': {
+        titulo: '¿Querés aprender a usarla?',
+        cuerpo: `<p><a href="/cartas/instructivo/" target="_blank" rel="noopener">Mirá el
+            instructivo</a>: cada parte, paso a paso, con la calculadora de verdad.</p>`
+    },
     'varios-puntos': {
         titulo: 'Varios planetas a la vez',
         cuerpo: `<p>Tocando el <strong>+</strong> podés sumar varios planetas para ver los
