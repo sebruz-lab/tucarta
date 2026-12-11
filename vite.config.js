@@ -47,10 +47,14 @@ export default defineConfig({
                 globPatterns: ['**/*.{js,css,html,woff2,wasm,se1,png,svg}'],
                 // Sedna y Eris traen su propia efemeride: no van en la
                 // precarga, se bajan recien cuando alguien las prende.
-                globIgnores: ['lugares/**', 'husos/**', 'ephe/se90377.se1', 'ephe/s136199.se1'],
+                // El instructivo tampoco: son capturas que se miran una vez, no la app.
+                globIgnores: ['lugares/**', 'husos/**', 'ephe/se90377.se1', 'ephe/s136199.se1', 'instructivo/**'],
                 // El .wasm pasa los 2 MB que Workbox permite por defecto.
                 maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
                 navigateFallback: '/cartas/index.html',
+                // Sin esto el service worker contesta /cartas/instructivo/ con
+                // la calculadora: toda navegacion bajo /cartas/ cae en la app.
+                navigateFallbackDenylist: [/^\/cartas\/instructivo(\/|$)/],
                 runtimeCaching: [
                     {
                         // Los fragmentos del indice: una vez bajados no cambian

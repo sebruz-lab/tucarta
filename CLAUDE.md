@@ -79,6 +79,24 @@ No construir nada de las etapas 2 a 4 todavía, pero la arquitectura no tiene qu
   - `app.js` orquesta; `worker.js` calcula; `wheel.js` dibuja la rueda; `glyphs.js` tiene los glifos SVG; `huso.js`, `tables.js`, `settings.js`, `interp.js` y `form.js` arman cada parte.
   - `firestore.js` lee los links y las cartas guardadas por la API REST, sin el SDK.
   - `interpretaciones.js` trae los textos del sitio (mismo origen, un JSON por texto).
+- `ui/public/instructivo/`: el instructivo, `sebabru.com/cartas/instructivo/`.
+  Es una página suelta (no entra en el bundle de Vite: `ui/public/` se copia tal
+  cual) con catorce partes, una por tema, que se abren de a una.
+  - **Los clips no son videos**: cada uno es una carpeta de capturas `.webp` más
+    un `clip.json` con el guion, que reproduce `clip.js` dibujando el cursor
+    encima. Los graba `grabar.js`, que vive **fuera de este repo**, en
+    `C:/dev/herramientas-sebabru/instructivo/` con su LEEME. **Cuando la
+    calculadora cambia se regraba la parte, no se edita la captura.**
+  - Son 12 MB, así que **va afuera de la precarga del service worker**
+    (`globIgnores` en `vite.config.js`). Y necesita `navigateFallbackDenylist`:
+    sin eso el service worker contesta esa URL con la calculadora, porque toda
+    navegación bajo `/cartas/` cae en la app.
+  - Las capturas se graban **sin sesión y con cartas inventadas**. Con una
+    sesión abierta, la parte de *Mis cartas* publicaría cartas de verdad.
+  - Desde la app se llega por el menú de la marca y por la **(i)** que está al
+    lado del desplegable de vistas: una sola para las veintiuna, con
+    `AYUDA_DE_VISTA` en `app.js` diciendo qué texto de `INFOS` le toca a cada
+    una, y `PARTE_DEL_INSTRUCTIVO` el enlace que la ventana agrega al pie.
 - Las posiciones se muestran **truncadas** al minuto, como Solar Fire.
 
 ## Comandos

@@ -1,0 +1,170 @@
+{
+ "ancho": 760,
+ "alto": 860,
+ "cuadros": [
+  {
+   "img": "01.webp",
+   "cursor": {
+    "x": 333,
+    "y": 54
+   },
+   "clic": true,
+   "texto": "Con la natal calculada, elegís Carta Natal + Progresiones.",
+   "dura": 2600,
+   "marca": {
+    "x": 36,
+    "y": 30,
+    "w": 594,
+    "h": 48
+   }
+  },
+  {
+   "img": "02.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "La natal adentro y la progresada afuera.",
+   "dura": 2600,
+   "marca": null
+  },
+  {
+   "img": "03.webp",
+   "cursor": {
+    "x": 380,
+    "y": 299
+   },
+   "clic": false,
+   "texto": "Arranca hoy. Acá dice a qué fecha progresa, la edad y el método de los ángulos.",
+   "dura": 3800,
+   "marca": {
+    "x": 36,
+    "y": 276,
+    "w": 688,
+    "h": 46
+   }
+  },
+  {
+   "img": "04.webp",
+   "cursor": {
+    "x": 677,
+    "y": 246
+   },
+   "clic": true,
+   "texto": "Con las flechas te movés de a un día, un mes o un año.",
+   "dura": 1600,
+   "marca": null
+  },
+  {
+   "img": "05.webp",
+   "cursor": {
+    "x": 677,
+    "y": 246
+   },
+   "clic": true,
+   "texto": "Con las flechas te movés de a un día, un mes o un año.",
+   "dura": 1600,
+   "marca": null
+  },
+  {
+   "img": "06.webp",
+   "cursor": {
+    "x": 380,
+    "y": 299
+   },
+   "clic": false,
+   "texto": "Con las flechas te movés de a un día, un mes o un año.",
+   "dura": 2600,
+   "marca": {
+    "x": 36,
+    "y": 276,
+    "w": 688,
+    "h": 46
+   }
+  },
+  {
+   "img": "07.webp",
+   "cursor": {
+    "x": 205,
+    "y": 190
+   },
+   "clic": true,
+   "texto": "O escribís la fecha que quieras mirar.",
+   "dura": 1700,
+   "marca": null
+  },
+  {
+   "img": "08.webp",
+   "cursor": {
+    "x": 205,
+    "y": 190
+   },
+   "clic": false,
+   "texto": "O escribís la fecha que quieras mirar.",
+   "dura": 2600,
+   "marca": {
+    "x": 36,
+    "y": 276,
+    "w": 688,
+    "h": 46
+   }
+  },
+  {
+   "img": "09.webp",
+   "cursor": {
+    "x": 380,
+    "y": 54
+   },
+   "clic": true,
+   "texto": "En el mismo desplegable están las lunas nuevas progresadas.",
+   "dura": 2400,
+   "marca": {
+    "x": 36,
+    "y": 30,
+    "w": 688,
+    "h": 48
+   }
+  },
+  {
+   "img": "10.webp",
+   "cursor": {
+    "x": 380,
+    "y": 195
+   },
+   "clic": false,
+   "texto": "La actual: la última luna nueva progresada antes de hoy, con su fecha.",
+   "dura": 3600,
+   "marca": {
+    "x": 36,
+    "y": 134,
+    "w": 688,
+    "h": 73
+   }
+  },
+  {
+   "img": "11.webp",
+   "cursor": {
+    "x": 554,
+    "y": 154
+   },
+   "clic": true,
+   "texto": "Con las flechas pasás de un ciclo de lunación progresada al otro.",
+   "dura": 1800,
+   "marca": null
+  },
+  {
+   "img": "12.webp",
+   "cursor": {
+    "x": 380,
+    "y": 195
+   },
+   "clic": false,
+   "texto": "Con las flechas pasás de un ciclo de lunación progresada al otro.",
+   "dura": 3000,
+   "marca": {
+    "x": 36,
+    "y": 134,
+    "w": 688,
+    "h": 73
+   }
+  }
+ ]
+}

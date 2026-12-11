@@ -106,6 +106,7 @@ try {
             <li><a href="/signos/">Signos</a></li>
             <li><a href="/#bios">Bios</a></li>
             <li><a href="/escuela/">Escuela</a></li>
+            <li><a href="/cartas/instructivo/">Cómo usar la calculadora</a></li>
         </ul>
     </nav>
 </header>
@@ -141,7 +142,7 @@ try {
 
 <dialog id="ventana-ajustes" class="ventana-cuenta ventana-ajustes" aria-labelledby="titulo-ajustes">
     <button type="button" class="cerrar" data-ajustes="cerrar" aria-label="Cerrar">×</button>
-    <h2 id="titulo-ajustes">Ajustes del cálculo</h2>
+    <h2 id="titulo-ajustes">Ajustes del cálculo<button type="button" class="boton-info" data-info="guia-ajustes" title="Sobre los ajustes" aria-label="Sobre los ajustes">i</button></h2>
     <p class="nota">Valen para todas tus cartas y quedan guardados en este dispositivo.</p>
     <form id="form-ajustes"></form>
 </dialog>
@@ -164,7 +165,7 @@ try {
     </section>
 
     <details id="mis-cartas" class="mis-cartas" hidden>
-        <summary id="titulo-mis-cartas">Mis cartas</summary>
+        <summary id="titulo-mis-cartas"><span class="titulo-con-info">Mis cartas<button type="button" class="boton-info" data-info="guia-mis-cartas" title="Sobre Mis cartas" aria-label="Sobre Mis cartas">i</button></span></summary>
         <div class="panel-cartas">
         <div class="filtros-cartas">
             <input type="search" id="buscar-cartas" class="buscar-cartas" placeholder="Buscar por nombre" aria-label="Buscar en tus cartas" enterkeyhint="go" hidden>
@@ -435,6 +436,10 @@ try {
         <label class="campo modo-carta"><span class="visualmente-oculto">Qué querés ver</span>
             <select id="selector-modo"></select>
         </label>
+        <!-- Una sola (i) para las veintiuna vistas: `ayudaDeVista` le cambia la
+             clave segun la que este elegida, asi habla de lo que hay en pantalla. -->
+        <button type="button" class="boton-info" id="info-vista" data-info="como-calculamos"
+            title="Sobre esta vista" aria-label="Sobre esta vista">i</button>
         <button type="button" class="boton-animar" id="animar" aria-expanded="false"
             aria-controls="controles-animacion" title="Animar la carta en el tiempo">
             <span class="tri" aria-hidden="true">&#9654;</span> Animar
@@ -581,6 +586,8 @@ try {
             <div class="pasos-transito pasos-animacion">
                 <button type="button" data-anim="original">Volver al original</button>
                 <button type="button" data-anim="guardar" id="guardar-momento">Guardar este momento</button>
+                <button type="button" class="boton-info" data-info="guia-animar"
+                    title="Sobre la animación" aria-label="Sobre la animación">i</button>
             </div>
             <p class="nota" id="nota-animacion"></p>
         </div>
@@ -653,6 +660,8 @@ try {
             <button type="button" class="boton" data-accion="imprimir">Imprimir</button>
             <button type="button" class="boton boton-instalar-barra" data-instalar="abrir" data-desde="barra" hidden>Instalar</button>
             <button type="button" class="boton" data-accion="guardar">Guardar en mis cartas</button>
+            <button type="button" class="boton-info" data-info="guia-compartir"
+                title="Sobre imprimir, compartir e instalar" aria-label="Sobre imprimir, compartir e instalar">i</button>
         </div>
         <p id="aviso-carta" class="nota aviso-carta" role="status" hidden></p>
 

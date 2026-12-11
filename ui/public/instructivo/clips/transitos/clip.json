@@ -1,0 +1,161 @@
+{
+ "ancho": 760,
+ "alto": 860,
+ "cuadros": [
+  {
+   "img": "01.webp",
+   "cursor": {
+    "x": 333,
+    "y": 54
+   },
+   "clic": true,
+   "texto": "Con la natal calculada, elegís Carta Natal + tránsitos.",
+   "dura": 2600,
+   "marca": {
+    "x": 36,
+    "y": 30,
+    "w": 594,
+    "h": 48
+   }
+  },
+  {
+   "img": "02.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "La natal adentro y el cielo del momento afuera.",
+   "dura": 2800,
+   "marca": null
+  },
+  {
+   "img": "03.webp",
+   "cursor": {
+    "x": 380,
+    "y": 288
+   },
+   "clic": false,
+   "texto": "Arranca en este momento, con la fecha y la hora de tu dispositivo.",
+   "dura": 3000,
+   "marca": {
+    "x": 36,
+    "y": 134,
+    "w": 688,
+    "h": 165
+   }
+  },
+  {
+   "img": "04.webp",
+   "cursor": {
+    "x": 519,
+    "y": 246
+   },
+   "clic": true,
+   "texto": "Con las flechas avanzás o retrocedés de a un día...",
+   "dura": 1500,
+   "marca": null
+  },
+  {
+   "img": "05.webp",
+   "cursor": {
+    "x": 519,
+    "y": 246
+   },
+   "clic": false,
+   "texto": "Con las flechas avanzás o retrocedés de a un día...",
+   "dura": 1600,
+   "marca": null
+  },
+  {
+   "img": "06.webp",
+   "cursor": {
+    "x": 658,
+    "y": 246
+   },
+   "clic": true,
+   "texto": "...o de a un mes, y la rueda se mueve con vos.",
+   "dura": 1500,
+   "marca": null
+  },
+  {
+   "img": "07.webp",
+   "cursor": {
+    "x": 658,
+    "y": 246
+   },
+   "clic": false,
+   "texto": "...o de a un mes, y la rueda se mueve con vos.",
+   "dura": 2000,
+   "marca": null
+  },
+  {
+   "img": "08.webp",
+   "cursor": {
+    "x": 205,
+    "y": 190
+   },
+   "clic": true,
+   "texto": "Para ir a una fecha puntual, la escribís en el campo.",
+   "dura": 1700,
+   "marca": null
+  },
+  {
+   "img": "09.webp",
+   "cursor": {
+    "x": 205,
+    "y": 190
+   },
+   "clic": false,
+   "texto": "Para ir a una fecha puntual, la escribís en el campo.",
+   "dura": 2400,
+   "marca": {
+    "x": 36,
+    "y": 134,
+    "w": 688,
+    "h": 82
+   }
+  },
+  {
+   "img": "10.webp",
+   "cursor": {
+    "x": 322,
+    "y": 100
+   },
+   "clic": true,
+   "texto": "Tocás un planeta en tránsito...",
+   "dura": 1800,
+   "marca": null
+  },
+  {
+   "img": "11.webp",
+   "cursor": {
+    "x": 322,
+    "y": 100
+   },
+   "clic": false,
+   "texto": "...y la rueda deja solo sus aspectos a la natal.",
+   "dura": 3200,
+   "marca": null
+  },
+  {
+   "img": "12.webp",
+   "cursor": {
+    "x": 380,
+    "y": 246
+   },
+   "clic": true,
+   "texto": "Hoy te devuelve al momento actual.",
+   "dura": 1800,
+   "marca": null
+  },
+  {
+   "img": "13.webp",
+   "cursor": {
+    "x": 380,
+    "y": 246
+   },
+   "clic": false,
+   "texto": "Hoy te devuelve al momento actual.",
+   "dura": 2400,
+   "marca": null
+  }
+ ]
+}

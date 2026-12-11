@@ -89,14 +89,41 @@ describe('los (i) de la página', () => {
     const tabla = js.slice(js.indexOf('const INFOS = {'), js.indexOf('const ventanaInfo'));
     const claves = [...tabla.matchAll(/^ {4}'([a-z0-9-]+)': \{$/gm)].map((m) => m[1]);
     const botones = [...html.matchAll(/data-info="([a-z0-9-]+)"/g)].map((m) => m[1]);
+    // Las vistas no tienen un boton cada una: hay uno solo, al lado del
+    // desplegable, y `ayudaDeVista` le cambia la clave. Entonces la clave de
+    // una vista se alcanza por esa tabla y no por el HTML.
+    const porVista = js.slice(js.indexOf('const AYUDA_DE_VISTA = {'), js.indexOf('function ayudaDeVista'));
+    const vistas = [...porVista.matchAll(/^ {4}'([a-z0-9-]+)': '([a-z0-9-]+)'/gm)];
+    const alcanzables = [...botones, ...vistas.map((m) => m[2])];
 
     it('cada botón tiene su texto', () => {
         expect(botones.length).toBeGreaterThan(0);
         expect(botones.filter((b) => !claves.includes(b))).toEqual([]);
     });
 
-    it('cada texto tiene su botón', () => {
-        expect(claves.filter((c) => !botones.includes(c))).toEqual([]);
+    it('cada texto se alcanza, por un botón o por una vista', () => {
+        expect(claves.filter((c) => !alcanzables.includes(c))).toEqual([]);
+    });
+
+    it('cada vista tiene su (i), y apunta a un texto que existe', () => {
+        const js2 = js.slice(js.indexOf('const VISTAS = ['), js.indexOf('const MODOS'));
+        const modos = [...js2.matchAll(/^ {4}\['([a-z0-9-]+)',/gm)].map((m) => m[1]);
+        const conAyuda = vistas.map((m) => m[1]);
+        expect(modos.filter((m) => !conAyuda.includes(m))).toEqual([]);
+        expect(vistas.map((m) => m[2]).filter((c) => !claves.includes(c))).toEqual([]);
+    });
+
+    // El renglon "Ver el paso a paso" lo agrega la ventana con esta tabla:
+    // una parte mal escrita deja el enlace apuntando a un ancla que no
+    // existe, y el instructivo abre sin abrir ninguna parte.
+    it('cada enlace al instructivo cae en una parte que existe', () => {
+        const porParte = js.slice(js.indexOf('const PARTE_DEL_INSTRUCTIVO = {'));
+        const pares = [...porParte.slice(0, porParte.indexOf('};')).matchAll(/'([a-z0-9-]+)': '([a-z0-9-]+)'/g)];
+        const instructivo = readFileSync(join(ui, 'public', 'instructivo', 'index.html'), 'utf8');
+        const partes = [...instructivo.matchAll(/<section class="seccion" id="([a-z0-9-]+)"/g)].map((m) => m[1]);
+        expect(pares.length).toBeGreaterThan(0);
+        expect(pares.map((m) => m[1]).filter((c) => !claves.includes(c))).toEqual([]);
+        expect(pares.map((m) => m[2]).filter((s) => !partes.includes(s))).toEqual([]);
     });
 
     it('data-info no se pisa con data-ayuda, que es otra cosa', () => {

@@ -1,0 +1,213 @@
+{
+ "ancho": 760,
+ "alto": 860,
+ "cuadros": [
+  {
+   "img": "01.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "Arrancás en la pantalla principal, con el formulario.",
+   "dura": 2200,
+   "marca": null
+  },
+  {
+   "img": "02.webp",
+   "cursor": {
+    "x": 380,
+    "y": 144
+   },
+   "clic": false,
+   "texto": "Arriba elegís qué querés calcular. Para empezar, la Carta Natal.",
+   "dura": 2600,
+   "marca": {
+    "x": 36,
+    "y": 120,
+    "w": 688,
+    "h": 48
+   }
+  },
+  {
+   "img": "03.webp",
+   "cursor": {
+    "x": 380,
+    "y": 242
+   },
+   "clic": true,
+   "texto": "El nombre es opcional: sirve para reconocer la carta después.",
+   "dura": 1800,
+   "marca": null
+  },
+  {
+   "img": "04.webp",
+   "cursor": {
+    "x": 380,
+    "y": 242
+   },
+   "clic": false,
+   "texto": "El nombre es opcional: sirve para reconocer la carta después.",
+   "dura": 1400,
+   "marca": null
+  },
+  {
+   "img": "05.webp",
+   "cursor": {
+    "x": 205,
+    "y": 342
+   },
+   "clic": true,
+   "texto": "La fecha va día, mes y año.",
+   "dura": 1800,
+   "marca": null
+  },
+  {
+   "img": "06.webp",
+   "cursor": {
+    "x": 205,
+    "y": 342
+   },
+   "clic": false,
+   "texto": "Podés escribirla de corrido, sin barras...",
+   "dura": 900,
+   "marca": null
+  },
+  {
+   "img": "07.webp",
+   "cursor": {
+    "x": 205,
+    "y": 342
+   },
+   "clic": false,
+   "texto": "Podés escribirla de corrido, sin barras...",
+   "dura": 900,
+   "marca": null
+  },
+  {
+   "img": "08.webp",
+   "cursor": {
+    "x": 205,
+    "y": 342
+   },
+   "clic": false,
+   "texto": "...y la calculadora las pone sola.",
+   "dura": 2000,
+   "marca": null
+  },
+  {
+   "img": "09.webp",
+   "cursor": {
+    "x": 555,
+    "y": 342
+   },
+   "clic": true,
+   "texto": "La hora, en formato de 24 horas.",
+   "dura": 1800,
+   "marca": null
+  },
+  {
+   "img": "10.webp",
+   "cursor": {
+    "x": 555,
+    "y": 342
+   },
+   "clic": false,
+   "texto": "Con 1430 alcanza: debajo te confirma cómo la tomó.",
+   "dura": 2600,
+   "marca": {
+    "x": 36,
+    "y": 493,
+    "w": 688,
+    "h": 23
+   }
+  },
+  {
+   "img": "11.webp",
+   "cursor": {
+    "x": 380,
+    "y": 286
+   },
+   "clic": true,
+   "texto": "El lugar: escribí las primeras letras.",
+   "dura": 1800,
+   "marca": null
+  },
+  {
+   "img": "12.webp",
+   "cursor": {
+    "x": 380,
+    "y": 357
+   },
+   "clic": false,
+   "texto": "Aparece la lista, con la provincia y el país de cada uno.",
+   "dura": 2400,
+   "marca": null
+  },
+  {
+   "img": "13.webp",
+   "cursor": {
+    "x": 380,
+    "y": 357
+   },
+   "clic": true,
+   "texto": "Elegís el que corresponde.",
+   "dura": 1000,
+   "marca": null
+  },
+  {
+   "img": "14.webp",
+   "cursor": {
+    "x": 380,
+    "y": 286
+   },
+   "clic": false,
+   "texto": "Con el lugar sale el huso horario de esa fecha, también solo.",
+   "dura": 2400,
+   "marca": null
+  },
+  {
+   "img": "15.webp",
+   "cursor": {
+    "x": 189,
+    "y": 242
+   },
+   "clic": false,
+   "texto": "Si no lo encontrás, el signo de pregunta explica por qué puede ser...",
+   "dura": 2400,
+   "marca": null
+  },
+  {
+   "img": "16.webp",
+   "cursor": {
+    "x": 380,
+    "y": 347
+   },
+   "clic": false,
+   "texto": "...y acá podés cargar las coordenadas a mano.",
+   "dura": 2400,
+   "marca": {
+    "x": 36,
+    "y": 331,
+    "w": 688,
+    "h": 32
+   }
+  },
+  {
+   "img": "17.webp",
+   "cursor": {
+    "x": 380,
+    "y": 408
+   },
+   "clic": true,
+   "texto": "Y listo: Calcular mi carta.",
+   "dura": 1200,
+   "marca": null
+  },
+  {
+   "img": "18.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "La carta aparece al instante: se calcula en tu dispositivo.",
+   "dura": 3200,
+   "marca": null
+  }
+ ]
+}

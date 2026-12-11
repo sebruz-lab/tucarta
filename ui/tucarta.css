@@ -932,7 +932,31 @@ body.sin-scroll { overflow: hidden; }
 .titulo-calcular .boton-info,
 .nota .boton-info,
 .huso > summary .boton-info { margin-left: 8px; vertical-align: middle; }
+/* La (i) de la vista y la de la barra de la rueda: al medio del renglon,
+   que las dos filas alinean por abajo o por el alto del boton de al lado. */
+.fila-vista .boton-info,
+.barra-carta .boton-info { align-self: center; }
+/* Adentro del titulo de un panel: el texto y la (i) viajan juntos, asi el
+   `justify-content: space-between` del <summary> no los separa. */
+.titulo-con-info { display: inline-flex; align-items: center; gap: 8px; }
+#titulo-ajustes .boton-info { margin-left: 8px; vertical-align: middle; }
+/* `.pasos-transito button` es mas especifico que `.boton-info` y la
+   convertiria en un boton rectangular estirado como los demas. */
+.pasos-animacion .boton-info {
+    flex: 0 0 auto;
+    align-self: center;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border-radius: 999px;
+    background: none;
+    font-size: 0.85rem;
+    font-style: italic;
+}
 .ventana-info p { margin: 0 0 10px; }
+/* El renglon que lleva al instructivo, al pie de cada (i). Lo agrega la
+   ventana, no el texto de `INFOS`: ver PARTE_DEL_INSTRUCTIVO en app.js. */
+.instructivo-mas { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--linea); }
 .ventana-info p:last-child { margin-bottom: 0; }
 /* "Como calculamos" y los husos son textos largos: la ventana crece hasta
    donde da la pantalla y de ahi scrollea sola. */

@@ -1,0 +1,163 @@
+{
+ "ancho": 760,
+ "alto": 860,
+ "cuadros": [
+  {
+   "img": "01.webp",
+   "cursor": {
+    "x": 648,
+    "y": 82
+   },
+   "clic": true,
+   "texto": "Los ajustes se abren con las perillas, en la esquina de la rueda o arriba de todo.",
+   "dura": 3000,
+   "marca": {
+    "x": 637,
+    "y": 71,
+    "w": 21,
+    "h": 21
+   }
+  },
+  {
+   "img": "02.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "Valen para todas tus cartas y quedan guardados en el dispositivo.",
+   "dura": 3000,
+   "marca": {
+    "x": 120,
+    "y": 86,
+    "w": 520,
+    "h": 545
+   }
+  },
+  {
+   "img": "03.webp",
+   "cursor": {
+    "x": 380,
+    "y": 396
+   },
+   "clic": true,
+   "texto": "Sistema de casas: Placidus de entrada, o Koch, Iguales, Enteras, Regiomontanus, Campanus y Porfirio.",
+   "dura": 3800,
+   "marca": {
+    "x": 141,
+    "y": 290,
+    "w": 478,
+    "h": 132
+   }
+  },
+  {
+   "img": "04.webp",
+   "cursor": {
+    "x": 380,
+    "y": 396
+   },
+   "clic": false,
+   "texto": "El cambio se aplica en el momento, sin un botón de guardar.",
+   "dura": 2600,
+   "marca": {
+    "x": 141,
+    "y": 290,
+    "w": 478,
+    "h": 132
+   }
+  },
+  {
+   "img": "05.webp",
+   "cursor": {
+    "x": 380,
+    "y": 392
+   },
+   "clic": false,
+   "texto": "Puntos de la carta: cualquiera se saca o se suma, también los asteroides y otros puntos.",
+   "dura": 3800,
+   "marca": {
+    "x": 141,
+    "y": 360,
+    "w": 478,
+    "h": 609
+   }
+  },
+  {
+   "img": "06.webp",
+   "cursor": {
+    "x": 387,
+    "y": 513
+   },
+   "clic": false,
+   "texto": "En Aspectos: cuáles se miran, sus orbes, quién los recibe y los de tránsitos y sinastría.",
+   "dura": 3800,
+   "marca": {
+    "x": 141,
+    "y": 430,
+    "w": 478,
+    "h": 1621
+   }
+  },
+  {
+   "img": "07.webp",
+   "cursor": {
+    "x": 380,
+    "y": 532
+   },
+   "clic": false,
+   "texto": "Y el método de las progresiones y el Nodo de la dracónica.",
+   "dura": 3200,
+   "marca": {
+    "x": 141,
+    "y": 500,
+    "w": 478,
+    "h": 210
+   }
+  },
+  {
+   "img": "08.webp",
+   "cursor": {
+    "x": 351,
+    "y": 254
+   },
+   "clic": true,
+   "texto": "Arriba, el fondo: claro u oscuro.",
+   "dura": 1800,
+   "marca": {
+    "x": 141,
+    "y": 203,
+    "w": 478,
+    "h": 71
+   }
+  },
+  {
+   "img": "09.webp",
+   "cursor": {
+    "x": 351,
+    "y": 254
+   },
+   "clic": false,
+   "texto": "Arriba, el fondo: claro u oscuro.",
+   "dura": 2000,
+   "marca": {
+    "x": 141,
+    "y": 203,
+    "w": 478,
+    "h": 71
+   }
+  },
+  {
+   "img": "10.webp",
+   "cursor": {
+    "x": 679,
+    "y": 56
+   },
+   "clic": false,
+   "texto": "La carta ya está con las casas de Koch, sobre fondo oscuro.",
+   "dura": 3400,
+   "marca": {
+    "x": 637,
+    "y": 20,
+    "w": 83,
+    "h": 72
+   }
+  }
+ ]
+}

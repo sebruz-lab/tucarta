@@ -1,0 +1,122 @@
+{
+ "ancho": 760,
+ "alto": 860,
+ "cuadros": [
+  {
+   "img": "01.webp",
+   "cursor": {
+    "x": 333,
+    "y": 54
+   },
+   "clic": true,
+   "texto": "Con tu carta calculada, elegís Sinastría.",
+   "dura": 2400,
+   "marca": {
+    "x": 36,
+    "y": 30,
+    "w": 594,
+    "h": 48
+   }
+  },
+  {
+   "img": "02.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "Se abre una ventana para elegir a la otra persona: de Mis cartas, o cargando sus datos.",
+   "dura": 3200,
+   "marca": null
+  },
+  {
+   "img": "03.webp",
+   "cursor": {
+    "x": 488,
+    "y": 349
+   },
+   "clic": false,
+   "texto": "Los datos van igual que en la carta natal.",
+   "dura": 2400,
+   "marca": null
+  },
+  {
+   "img": "04.webp",
+   "cursor": {
+    "x": 380,
+    "y": 520
+   },
+   "clic": true,
+   "texto": "Los datos van igual que en la carta natal.",
+   "dura": 1800,
+   "marca": null
+  },
+  {
+   "img": "05.webp",
+   "cursor": {
+    "x": 380,
+    "y": 614
+   },
+   "clic": true,
+   "texto": "Y Usar esta carta.",
+   "dura": 1500,
+   "marca": {
+    "x": 171,
+    "y": 587,
+    "w": 418,
+    "h": 54
+   }
+  },
+  {
+   "img": "06.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "Tu carta adentro y la de la otra persona afuera, con los aspectos entre las dos.",
+   "dura": 3400,
+   "marca": null
+  },
+  {
+   "img": "07.webp",
+   "cursor": {
+    "x": 554,
+    "y": 154
+   },
+   "clic": true,
+   "texto": "Invertir las ruedas pone a la otra persona adentro.",
+   "dura": 1600,
+   "marca": null
+  },
+  {
+   "img": "08.webp",
+   "cursor": {
+    "x": 554,
+    "y": 154
+   },
+   "clic": false,
+   "texto": "Invertir las ruedas pone a la otra persona adentro.",
+   "dura": 2800,
+   "marca": null
+  },
+  {
+   "img": "09.webp",
+   "cursor": {
+    "x": 380,
+    "y": 54
+   },
+   "clic": true,
+   "texto": "Con la otra persona elegida, Compuesta arma la carta de la pareja.",
+   "dura": 2400,
+   "marca": {
+    "x": 36,
+    "y": 30,
+    "w": 688,
+    "h": 48
+   }
+  },
+  {
+   "img": "10.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "Una sola carta, con los puntos medios de las dos.",
+   "dura": 3400,
+   "marca": null
+  }
+ ]
+}

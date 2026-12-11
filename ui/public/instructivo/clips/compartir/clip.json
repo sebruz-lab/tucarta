@@ -1,0 +1,110 @@
+{
+ "ancho": 760,
+ "alto": 860,
+ "cuadros": [
+  {
+   "img": "01.webp",
+   "cursor": {
+    "x": 380,
+    "y": 437
+   },
+   "clic": false,
+   "texto": "Debajo de la rueda: pantalla completa, compartir, imprimir, instalar y guardar.",
+   "dura": 3200,
+   "marca": {
+    "x": 36,
+    "y": 420,
+    "w": 688,
+    "h": 35
+   }
+  },
+  {
+   "img": "02.webp",
+   "cursor": {
+    "x": 387,
+    "y": 437
+   },
+   "clic": true,
+   "texto": "Imprimir primero pregunta qué referencias van debajo de la rueda.",
+   "dura": 1800,
+   "marca": {
+    "x": 348,
+    "y": 420,
+    "w": 78,
+    "h": 35
+   }
+  },
+  {
+   "img": "03.webp",
+   "cursor": {
+    "x": 202,
+    "y": 204
+   },
+   "clic": false,
+   "texto": "Planetas, signos y la grilla de aspectos: para quien no conoce los símbolos.",
+   "dura": 3600,
+   "marca": {
+    "x": 170,
+    "y": 86,
+    "w": 420,
+    "h": 268
+   }
+  },
+  {
+   "img": "04.webp",
+   "cursor": {
+    "x": 282,
+    "y": 437
+   },
+   "clic": true,
+   "texto": "Compartir arma una imagen de la carta...",
+   "dura": 1800,
+   "marca": {
+    "x": 227,
+    "y": 420,
+    "w": 111,
+    "h": 35
+   }
+  },
+  {
+   "img": "05.webp",
+   "cursor": {
+    "x": 202,
+    "y": 318
+   },
+   "clic": false,
+   "texto": "...y puede llevar el enlace que abre la carta ya calculada, para que quien la recibe no tipee nada.",
+   "dura": 4200,
+   "marca": {
+    "x": 191,
+    "y": 289,
+    "w": 378,
+    "h": 113
+   }
+  },
+  {
+   "img": "06.webp",
+   "cursor": {
+    "x": 151,
+    "y": 437
+   },
+   "clic": true,
+   "texto": "Pantalla completa deja la rueda sola, grande, para mirarla o mostrarla.",
+   "dura": 2000,
+   "marca": {
+    "x": 84,
+    "y": 420,
+    "w": 132,
+    "h": 35
+   }
+  },
+  {
+   "img": "07.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "Pantalla completa deja la rueda sola, grande, para mirarla o mostrarla.",
+   "dura": 3400,
+   "marca": null
+  }
+ ]
+}

@@ -336,6 +336,44 @@ const VISTAS = [
 ];
 const MODOS = VISTAS.map(([id]) => id);
 
+// Que (i) le toca a cada vista. Son veintiuna vistas y catorce partes del
+// instructivo: las cuatro dracónicas van con la relocalizada, las dos lunas
+// nuevas progresadas con las progresiones, la compuesta con la sinastría.
+// La natal usa la (i) que ya existía, "Cómo calculamos las cartas".
+const AYUDA_DE_VISTA = {
+    'natal': 'como-calculamos',
+    'revolucion-sola': 'guia-revolucion',
+    'revolucion': 'guia-revolucion',
+    'astros-ahora': 'guia-transitos',
+    'transitos': 'guia-transitos',
+    'lunacion-sola': 'guia-lunaciones',
+    'lunacion': 'guia-lunaciones',
+    'calendario': 'guia-calendario',
+    'efemerides': 'guia-efemerides',
+    'progresion-sola': 'guia-progresiones',
+    'progresion': 'guia-progresiones',
+    'lunacion-progresada-prenatal': 'guia-progresiones',
+    'lunacion-progresada': 'guia-progresiones',
+    'reubicacion': 'guia-relocalizada',
+    'draconica-sola': 'guia-relocalizada',
+    'draconica': 'guia-relocalizada',
+    'transitos-draconicos': 'guia-relocalizada',
+    'draconica-transitos': 'guia-relocalizada',
+    'sinastria': 'guia-sinastria',
+    'compuesta': 'guia-sinastria',
+    'triple': 'guia-superponer'
+};
+
+// Un solo boton para las veintiuna: lo unico que cambia es la clave, que
+// es lo que decide que texto abre. El rotulo queda fijo, y el titulo de la
+// ventana ya nombra la parte: leer el titulo de `INFOS` aca obligaria a
+// invocar esta funcion despues de que ese objeto exista, y `aplicarModo`
+// puede correr antes.
+function ayudaDeVista(modo) {
+    const boton = $('#info-vista');
+    if (boton) boton.dataset.info = AYUDA_DE_VISTA[modo] || 'como-calculamos';
+}
+
 // Los <option> de la lista. `saltear` saca las que no van en ese
 // selector.
 const opcionesDeVista = (saltear = []) => VISTAS
@@ -1283,6 +1321,7 @@ $('#selector-modo').addEventListener('change', (e) => cambiarModo(e.target.value
 
 async function aplicarModo(modo) {
     $('#selector-modo').value = modo;
+    ayudaDeVista(modo);
     if (modo === estado.modo) return;
     pararAnimacion();
     if (animando() && animable(modo) !== animable()) {
@@ -3246,7 +3285,157 @@ const INFOS = {
             hora oficial del Servicio de Hidrografía Naval, el decreto nacional 1074/89 y las
             leyes provinciales 7992 de Córdoba y 6607 de Salta. Cada corrección está escrita en
             el código con su fuente.</p>`
+    },
+    'guia-revolucion': {
+        titulo: 'La revolución solar',
+        cuerpo: `<p>Es la carta del <strong>instante exacto en que el Sol vuelve a la longitud
+            que tenía al nacer</strong>, al grado, al minuto y al segundo. Por eso puede caer el
+            día antes o el día después del cumpleaños.</p>
+            <p>El lugar decide la hora local, el Ascendente y las casas: si el cumpleaños se pasa
+            en otro lado se cambia con <em>Cambiar lugar</em> y la revolución se recalcula. Sin
+            elegir ninguno se usa el de nacimiento, y el que elijas queda guardado con esa carta,
+            en tu dispositivo.</p>
+            <p class="nota">Comparada contra Solar Fire, igual que la natal.</p>`
+    },
+    'guia-transitos': {
+        titulo: 'Los tránsitos',
+        cuerpo: `<p>Son las <strong>posiciones reales del cielo</strong> en la fecha y la hora
+            que elijas, calculadas igual que una carta natal y dibujadas afuera de la tuya.</p>
+            <p>Los aspectos que se trazan son los de los planetas en tránsito <strong>a los
+            puntos de tu carta</strong>; cuáles se miran, con qué orbe y qué puntos los reciben
+            sale de <em>Ajustes del cálculo</em>.</p>
+            <p class="nota">En <em>Tránsitos actuales</em> no hay carta natal: las casas y el
+            Ascendente son los del lugar donde estás.</p>`
+    },
+    'guia-progresiones': {
+        titulo: 'Las progresiones',
+        cuerpo: `<p>Progresiones secundarias: <strong>un día después del nacimiento vale un año
+            de vida</strong>. Las posiciones de una fecha progresada son las reales de ese día,
+            así que salen del mismo cálculo que cualquier carta.</p>
+            <p>El <strong>Ascendente y el Medio Cielo progresados</strong> van por arco solar en
+            longitud. En <em>Ajustes del cálculo</em> están también arco solar en ascensión recta
+            y Naibod.</p>
+            <p>Las <strong>lunas nuevas progresadas</strong> son las conjunciones de Sol y Luna
+            en ese mismo tiempo progresado: la anterior al nacimiento y la última que se cumplió.
+            Antes de los 29 años y medio las dos son la misma.</p>`
+    },
+    'guia-lunaciones': {
+        titulo: 'Las lunas nuevas y llenas',
+        cuerpo: `<p>El <strong>instante exacto</strong> de la conjunción (luna nueva) o de la
+            oposición (luna llena) entre el Sol y la Luna, al minuto. Arranca en la más cercana
+            a hoy.</p>
+            <p>Con la carta natal adentro, debajo de la rueda dice en qué casa cae, en qué grado
+            y en qué signo.</p>
+            <p class="nota">La carta de la lunación sola se levanta en un lugar, que se cambia
+            con <em>Cambiar lugar</em>: es el que decide sus casas y su Ascendente.</p>`
+    },
+    'guia-calendario': {
+        titulo: 'El calendario de tránsitos',
+        cuerpo: `<p>Los <strong>instantes exactos</strong> de cada aspecto, cada ingreso de
+            signo, cada retrogradación y cada fase de la Luna, en la hora de tu dispositivo.</p>
+            <p>Qué entra —los aspectos entre tránsitos, los que van a tu carta, los ingresos, las
+            lunaciones y qué planetas transitan— se elige en <em>Qué mostrar</em>. <strong>Qué
+            aspectos se miran y con qué orbe sale de <em>Ajustes del cálculo</em></strong>.</p>
+            <p><em>Períodos</em> es la otra mirada: los tránsitos lentos sobre tu carta, con
+            cuándo entran en orbe, cuándo son exactos, en cuántas pasadas y cuándo salen.</p>`
+    },
+    'guia-efemerides': {
+        titulo: 'Las efemérides gráficas',
+        cuerpo: `<p>Cada línea es un planeta en tránsito a lo largo del tiempo, y cada punteada
+            horizontal es un punto de tu carta. <strong>Donde se cruzan hay un aspecto
+            exacto</strong>, marcado con su glifo.</p>
+            <p>El eje vertical va de 0° al <strong>módulo</strong>, así que todos los signos
+            quedan superpuestos y lo que se mira es el grado. Por eso el módulo decide qué
+            aspectos aparecen: 30° los muestra todos, 45° deja los tensos y 90° sólo la
+            conjunción, la cuadratura y la oposición.</p>`
+    },
+    'guia-sinastria': {
+        titulo: 'Sinastría y carta compuesta',
+        cuerpo: `<p><strong>Sinastría</strong>: las dos cartas en la misma rueda, una adentro y
+            otra afuera. Los aspectos que se trazan son los de una carta con la otra.</p>
+            <p><strong>Carta compuesta</strong>: una sola carta armada con los <strong>puntos
+            medios</strong> de las dos.</p>`
+    },
+    'guia-superponer': {
+        titulo: 'Superponer tres cálculos',
+        cuerpo: `<p>La natal adentro y <strong>dos anillos más</strong> alrededor, cada uno con
+            el cálculo que elijas: tránsitos, progresiones, revolución solar o dracónica.</p>
+            <p>Cada anillo se mueve con sus propios controles, los mismos que en su vista, y la
+            esquina de la rueda dice qué es cada uno, con su Ascendente y su Medio Cielo.</p>`
+    },
+    'guia-relocalizada': {
+        titulo: 'Relocalizada y dracónica',
+        cuerpo: `<p><strong>Relocalizada</strong>: el mismo instante del nacimiento leído en otro
+            lugar. Los planetas quedan donde estaban —el cielo no cambia—; cambian el Ascendente,
+            el Medio Cielo y las casas.</p>
+            <p><strong>Dracónica</strong>: a cada punto de la carta se le resta la longitud del
+            Nodo Norte, que así queda en 0° de Aries. Las distancias no cambian, así que los
+            aspectos son los mismos que en la natal. Se arma desde el Nodo real; en <em>Ajustes
+            del cálculo</em> se puede pasar al Nodo medio, y la esquina de la rueda dice cuál se
+            usó.</p>
+            <p class="nota">Los tránsitos dracónicos se miden desde el Nodo de ese día, no desde
+            el natal.</p>`
+    },
+    'guia-mis-cartas': {
+        titulo: 'Mis cartas',
+        cuerpo: `<p>Las cartas que guardás quedan <strong>en ese dispositivo</strong>. Si entrás
+            con tu cuenta —la misma de la escuela de Seba Bru— quedan en la cuenta y las tenés
+            desde el teléfono y desde la computadora.</p>
+            <p>Las de un programa astrológico se importan desde la primera pantalla. El archivo
+            <strong>se lee en tu navegador</strong> y no se sube a ningún lado, y cada carta usa
+            el huso y las coordenadas que trae el archivo.</p>`
+    },
+    'guia-ajustes': {
+        titulo: 'Los ajustes del cálculo',
+        cuerpo: `<p>Cada cambio <strong>se aplica en el momento</strong>: no hay botón de
+            guardar, y lo elegido vale para todas tus cartas.</p>
+            <p>Acá están el sistema de casas, qué puntos entran en el gráfico, qué aspectos se
+            miran y con qué orbe, qué puntos los reciben, y cómo avanzan el Ascendente y el Medio
+            Cielo progresados.</p>
+            <p class="nota"><em>Volver a los valores por defecto</em>, al final, deshace todo.</p>`
+    },
+    'guia-animar': {
+        titulo: 'Animar la carta',
+        cuerpo: `<p>La carta <strong>se recalcula sola</strong>, momento a momento, con el paso
+            que elijas: de un minuto a un año.</p>
+            <p>En la carta natal lo que se mueve es la <strong>hora de nacimiento</strong>, en el
+            mismo lugar: con pasos de pocos minutos se ve girar el Ascendente y las casas. En las
+            cartas de un momento —los tránsitos actuales, la lunación sola— lo que corre es el
+            reloj.</p>
+            <p class="nota"><em>Volver al original</em> deshace la animación, y <em>Guardar este
+            momento</em> lo deja en Mis cartas como un evento.</p>`
+    },
+    'guia-compartir': {
+        titulo: 'Imprimir, compartir e instalar',
+        cuerpo: `<p><strong>Imprimir</strong> arma una hoja A4 y antes pregunta qué referencias
+            van debajo de la rueda —los planetas, los signos, la grilla de aspectos—, para quien
+            no conoce los símbolos.</p>
+            <p><strong>Compartir</strong> arma una imagen de la carta. Puede llevar el enlace que
+            la abre ya calculada, y ese enlace <strong>lleva la fecha, la hora y el lugar</strong>:
+            por eso va sólo si prendés la casilla.</p>
+            <p><strong>Instalar</strong> la deja como una app más en el teléfono o en la
+            computadora: abre sin la barra del navegador y funciona sin internet.</p>`
     }
+};
+
+// El paso a paso de cada parte, con su clip, vive en el instructivo
+// (/cartas/instructivo/). Se abre en pestaña nueva a proposito: la carta
+// calculada se queda donde esta.
+const PARTE_DEL_INSTRUCTIVO = {
+    'como-calculamos': 'calcular',
+    'guia-revolucion': 'revolucion',
+    'guia-transitos': 'transitos',
+    'guia-progresiones': 'progresiones',
+    'guia-lunaciones': 'lunaciones',
+    'guia-calendario': 'calendario',
+    'guia-efemerides': 'efemerides',
+    'guia-sinastria': 'sinastria',
+    'guia-superponer': 'superponer',
+    'guia-relocalizada': 'relocalizada',
+    'guia-mis-cartas': 'mis-cartas',
+    'guia-ajustes': 'ajustes',
+    'guia-animar': 'animar',
+    'guia-compartir': 'compartir'
 };
 
 // Cualquier emergente se cierra tocando afuera, como ya lo cerraba
@@ -3278,7 +3467,11 @@ document.addEventListener('click', (e) => {
     // ahi cualquier clic abre y cierra el <details>, asi que se corta.
     if (boton.closest('summary')) e.preventDefault();
     $('#titulo-info').textContent = a.titulo;
-    $('#cuerpo-info').innerHTML = a.cuerpo;
+    const parte = PARTE_DEL_INSTRUCTIVO[clave];
+    $('#cuerpo-info').innerHTML = a.cuerpo + (parte
+        ? `<p class="nota instructivo-mas"><a href="/cartas/instructivo/#${parte}"
+            target="_blank" rel="noopener">Ver el paso a paso, con el clip</a></p>`
+        : '');
     if (!ventanaInfo.open) ventanaInfo.showModal();
 });
 

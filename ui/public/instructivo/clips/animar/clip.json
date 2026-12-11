@@ -1,0 +1,163 @@
+{
+ "ancho": 760,
+ "alto": 860,
+ "cuadros": [
+  {
+   "img": "01.webp",
+   "cursor": {
+    "x": 681,
+    "y": 57
+   },
+   "clic": true,
+   "texto": "Al lado del desplegable está Animar.",
+   "dura": 2400,
+   "marca": {
+    "x": 638,
+    "y": 36,
+    "w": 86,
+    "h": 42
+   }
+  },
+  {
+   "img": "02.webp",
+   "cursor": {
+    "x": 380,
+    "y": 244
+   },
+   "clic": false,
+   "texto": "Se abren los controles: el momento, el paso y la velocidad.",
+   "dura": 3000,
+   "marca": {
+    "x": 36,
+    "y": 134,
+    "w": 688,
+    "h": 220
+   }
+  },
+  {
+   "img": "03.webp",
+   "cursor": {
+    "x": 524,
+    "y": 190
+   },
+   "clic": true,
+   "texto": "El paso va de un minuto a un año. En la natal, con 5 minutos se ve cómo giran el Ascendente y las casas.",
+   "dura": 3600,
+   "marca": {
+    "x": 465,
+    "y": 172,
+    "w": 118,
+    "h": 36
+   }
+  },
+  {
+   "img": "04.webp",
+   "cursor": {
+    "x": 380,
+    "y": 238
+   },
+   "clic": true,
+   "texto": "Play, y la rueda se mueve.",
+   "dura": 1400,
+   "marca": null
+  },
+  {
+   "img": "05.webp",
+   "cursor": {
+    "x": 380,
+    "y": 238
+   },
+   "clic": false,
+   "texto": "Play, y la rueda se mueve.",
+   "dura": 700,
+   "marca": null
+  },
+  {
+   "img": "06.webp",
+   "cursor": {
+    "x": 380,
+    "y": 238
+   },
+   "clic": false,
+   "texto": "Play, y la rueda se mueve.",
+   "dura": 700,
+   "marca": null
+  },
+  {
+   "img": "07.webp",
+   "cursor": {
+    "x": 380,
+    "y": 238
+   },
+   "clic": false,
+   "texto": "Play, y la rueda se mueve.",
+   "dura": 700,
+   "marca": null
+  },
+  {
+   "img": "08.webp",
+   "cursor": {
+    "x": 380,
+    "y": 238
+   },
+   "clic": false,
+   "texto": "Play, y la rueda se mueve.",
+   "dura": 700,
+   "marca": null
+  },
+  {
+   "img": "09.webp",
+   "cursor": {
+    "x": 380,
+    "y": 238
+   },
+   "clic": false,
+   "texto": "Play, y la rueda se mueve.",
+   "dura": 700,
+   "marca": null
+  },
+  {
+   "img": "10.webp",
+   "cursor": {
+    "x": 380,
+    "y": 238
+   },
+   "clic": false,
+   "texto": "Play, y la rueda se mueve.",
+   "dura": 700,
+   "marca": null
+  },
+  {
+   "img": "11.webp",
+   "cursor": {
+    "x": 380,
+    "y": 238
+   },
+   "clic": true,
+   "texto": "La parás donde quieras, y con las flechas avanzás de a un paso o de a diez.",
+   "dura": 3200,
+   "marca": {
+    "x": 49,
+    "y": 218,
+    "w": 662,
+    "h": 40
+   }
+  },
+  {
+   "img": "12.webp",
+   "cursor": {
+    "x": 547,
+    "y": 287
+   },
+   "clic": false,
+   "texto": "Guardar este momento lo deja en Mis cartas; Volver al original te trae de vuelta.",
+   "dura": 3600,
+   "marca": {
+    "x": 383,
+    "y": 268,
+    "w": 328,
+    "h": 40
+   }
+  }
+ ]
+}

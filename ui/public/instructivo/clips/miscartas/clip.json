@@ -1,0 +1,159 @@
+{
+ "ancho": 760,
+ "alto": 860,
+ "cuadros": [
+  {
+   "img": "01.webp",
+   "cursor": {
+    "x": 597,
+    "y": 438
+   },
+   "clic": true,
+   "texto": "Debajo de la rueda, Guardar en mis cartas.",
+   "dura": 2000,
+   "marca": {
+    "x": 519,
+    "y": 420,
+    "w": 156,
+    "h": 35
+   }
+  },
+  {
+   "img": "02.webp",
+   "cursor": {
+    "x": 597,
+    "y": 438
+   },
+   "clic": false,
+   "texto": "Queda guardada en este dispositivo, o en tu cuenta si entraste.",
+   "dura": 3000,
+   "marca": {
+    "x": 36,
+    "y": 420,
+    "w": 688,
+    "h": 35
+   }
+  },
+  {
+   "img": "03.webp",
+   "cursor": {
+    "x": 60,
+    "y": 52
+   },
+   "clic": true,
+   "texto": "Al volver a la primera pantalla...",
+   "dura": 1500,
+   "marca": null
+  },
+  {
+   "img": "04.webp",
+   "cursor": {
+    "x": 380,
+    "y": 424
+   },
+   "clic": true,
+   "texto": "...arriba de todo está Mis cartas.",
+   "dura": 2000,
+   "marca": {
+    "x": 36,
+    "y": 396,
+    "w": 688,
+    "h": 55
+   }
+  },
+  {
+   "img": "05.webp",
+   "cursor": {
+    "x": 380,
+    "y": 400
+   },
+   "clic": false,
+   "texto": "La lista, por nombre, con la fecha, la hora y el lugar de cada una.",
+   "dura": 3600,
+   "marca": null
+  },
+  {
+   "img": "06.webp",
+   "cursor": {
+    "x": 610,
+    "y": 112
+   },
+   "clic": false,
+   "texto": "Podés ver solo las natales, las revoluciones, las progresadas o los eventos.",
+   "dura": 3000,
+   "marca": {
+    "x": 512,
+    "y": 85,
+    "w": 195,
+    "h": 52
+   }
+  },
+  {
+   "img": "07.webp",
+   "cursor": {
+    "x": 279,
+    "y": 112
+   },
+   "clic": false,
+   "texto": "Y con el buscador vas directo a la que buscás.",
+   "dura": 3000,
+   "marca": {
+    "x": 36,
+    "y": 75,
+    "w": 688,
+    "h": 630
+   }
+  },
+  {
+   "img": "08.webp",
+   "cursor": {
+    "x": 661,
+    "y": 470
+   },
+   "clic": false,
+   "texto": "El lápiz edita sus datos; el tacho la borra, con una pregunta antes.",
+   "dura": 3200,
+   "marca": {
+    "x": 641,
+    "y": 451,
+    "w": 40,
+    "h": 38
+   }
+  },
+  {
+   "img": "09.webp",
+   "cursor": {
+    "x": 347,
+    "y": 470
+   },
+   "clic": true,
+   "texto": "Tocás una y se abre ya calculada.",
+   "dura": 1500,
+   "marca": null
+  },
+  {
+   "img": "10.webp",
+   "cursor": null,
+   "clic": false,
+   "texto": "Tocás una y se abre ya calculada.",
+   "dura": 2600,
+   "marca": null
+  },
+  {
+   "img": "11.webp",
+   "cursor": {
+    "x": 127,
+    "y": 104
+   },
+   "clic": true,
+   "texto": "Con Cambiar la carta visualizada abrís otra sin salir de la vista en la que estás.",
+   "dura": 3800,
+   "marca": {
+    "x": 36,
+    "y": 84,
+    "w": 181,
+    "h": 40
+   }
+  }
+ ]
+}
