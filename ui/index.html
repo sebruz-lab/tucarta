@@ -55,6 +55,16 @@
 <link rel="preload" href="/cartas/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./tucarta.css">
 
+<!-- De donde vino la visita: la utm first-touch que guarda el sitio por 30
+     dias. Vive en sebabru.com/origen.js, servido desde la misma raiz, asi
+     que es el MISMO localStorage que el del resto del sitio: quien aterriza
+     aca con una utm y despues se suscribe o se inscribe queda atribuido
+     igual. Sin esto, /cartas/ era el unico lugar del dominio donde una utm
+     se perdia (GA4 la veia, nosotros no).
+     En el dev de Vite este archivo da 404 y no pasa nada: el sitio no esta
+     servido al lado. Es el unico archivo que esta app toma de afuera. -->
+<script src="/origen.js?v=4"></script>
+
 <!-- Google tag (gtag.js), el mismo del sitio -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GDLRMR5D57"></script>
 <script>
