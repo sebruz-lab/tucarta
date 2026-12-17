@@ -3128,10 +3128,10 @@ formTransito.addEventListener('change', (e) => {
 });
 formTransito.addEventListener('submit', (e) => e.preventDefault());
 
-// Las 14 posiciones salen de entrada, cerradas y sin texto: el <summary> se
+// Las veinticinco posiciones salen de entrada, cerradas y sin texto: el <summary> se
 // arma con la carta y no necesita la red. El texto de cada una se pide cuando
 // la persona la abre. Antes eran tres y se pedian las tres juntas al calcular;
-// con catorce eso serian catorce pedidos de algo que casi nadie va a leer.
+// con veinticinco eso serian veinticinco pedidos de algo que casi nadie va a leer.
 function pintarInterpretaciones() {
     const caja = $('#interpretaciones');
     caja.innerHTML = bloquesInterpretacion(estado.carta);

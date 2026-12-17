@@ -34,11 +34,15 @@ export const PROXIMAMENTE = 'PROXIMAMENTE: Un texto';
 
 export const SITIO = 'https://sebabru.com';
 
-// Las 12 casas (el signo en cada cuspide) quedan afuera hasta que esten los 36
-// textos que faltan: las 12 casas en capricornio, acuario y piscis. El resto
-// del camino ya esta hecho; ver la seccion 2 de PLAN-SEO.md en el repo del
-// sitio.
-export const INCLUIR_CASAS = false;
+// El signo de cada cuspide, con el texto corto de la casa. Entran las casas 2
+// a 12: la cuspide de la 1 es el Ascendente, que ya tiene su propio
+// desplegable con el texto LARGO y su propia pagina, asi que sumarla seria la
+// misma posicion dos veces (decision de Seba, 17/12/2026).
+//
+// Faltan los 24 textos de acuario y piscis: una cuspide en esos dos signos
+// muestra el aviso de PROXIMAMENTE, como cualquier otra posicion sin texto.
+export const INCLUIR_CASAS = true;
+export const CASAS_INTERPRETADAS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
 // motor:   el id que usa engine/config.js
 // texto:   el id del archivo de texto en el sitio
@@ -72,10 +76,15 @@ export const rutaTexto = (pos, signo) =>
 
 export const urlPagina = (pos, signo) => `${SITIO}/carta-natal/${pos.carpeta}/${signo}/`;
 
+// Las casas no tienen una pagina por casa-y-signo: son doce paginas, una por
+// casa, con los doce signos adentro. De ahi el ancla.
+export const rutaCasa = (n, signo) => `signos/casa${n}-${signo}`;
+export const urlCasa = (n, signo) => `${SITIO}/carta-natal/casas/casa-${n}/#${signo}`;
+
 // Las posiciones de una carta, en orden de carta. Una posicion que el motor no
 // calculo (los puntos opcionales se pueden apagar en los ajustes) no entra.
 export function posicionesInterpretacion(carta) {
-    return POSICIONES.map((pos) => {
+    const puntos = POSICIONES.map((pos) => {
         const donde = pos.angulo ? carta.angulos : carta.puntos;
         const p = donde?.find((x) => x.id === pos.motor);
         if (!p?.signo) return null;
@@ -87,14 +96,28 @@ export function posicionesInterpretacion(carta) {
             signo: p.signo,
         };
     }).filter(Boolean);
+
+    const casas = !INCLUIR_CASAS ? [] : CASAS_INTERPRETADAS.map((n) => {
+        const c = carta.cusps?.find((x) => x.casa === n);
+        if (!c?.signo) return null;
+        return {
+            ruta: rutaCasa(n, c.signo),
+            pagina: urlCasa(n, c.signo),
+            titulo: `${NOMBRE_SIGNO[c.signo]} en la casa ${n}`,
+            punto: `casa${n}`,
+            signo: c.signo,
+        };
+    }).filter(Boolean);
+
+    return [...puntos, ...casas];
 }
 
 // Separa el texto en parrafos; no se interpreta HTML.
 const parrafos = (t) => t.split(/\n\s*\n/).map((p) => `<p>${escapar(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
 
 // Un <details> por posicion. El cuerpo arranca vacio y lo llena app.js cuando
-// la persona lo abre: con 14 posiciones, pedir los 14 textos de entrada seria
-// pedir catorce cosas que casi nadie va a leer.
+// la persona lo abre: con veinticinco posiciones, pedirlas todas de entrada
+// seria pedir veinticinco cosas que casi nadie va a leer.
 export function bloquesInterpretacion(carta) {
     return posicionesInterpretacion(carta).map((pos) => `
         <details class="interpretacion" data-texto="${escapar(pos.ruta)}" data-pagina="${escapar(pos.pagina)}">

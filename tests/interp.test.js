@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import {
     POSICIONES, rutaTexto, urlPagina, posicionesInterpretacion,
-    bloquesInterpretacion, cuerpoInterpretacion, PROXIMAMENTE, INCLUIR_CASAS
+    bloquesInterpretacion, cuerpoInterpretacion, PROXIMAMENTE, INCLUIR_CASAS,
+    CASAS_INTERPRETADAS
 } from '../ui/interp.js';
 
 // Una carta de juguete: solo lo que miran las interpretaciones (id y signo).
@@ -26,6 +27,10 @@ const CARTA = {
         { id: 'asc', signo: 'leo' },
         { id: 'mc', signo: 'aries' },
     ],
+    // Las doce cuspides, en orden desde el Ascendente en Leo.
+    cusps: ['leo', 'virgo', 'libra', 'escorpio', 'sagitario', 'capricornio',
+        'acuario', 'piscis', 'aries', 'tauro', 'geminis', 'cancer']
+        .map((signo, i) => ({ casa: i + 1, signo })),
 };
 
 const porPunto = (carta = CARTA) =>
@@ -79,9 +84,10 @@ describe('de que carpeta sale cada texto', () => {
         expect([p.sol.ruta, p.luna.ruta, p.asc.ruta]).toEqual(['sol-tauro', 'luna-piscis', 'asc-leo']);
     });
 
-    it('los once cortos, bajo signos/', () => {
+    it('los once puntos cortos, bajo signos/ (las casas tambien van ahi)', () => {
         const rutas = posicionesInterpretacion(CARTA)
             .filter((p) => !['sol', 'luna', 'asc'].includes(p.punto))
+            .filter((p) => !p.punto.startsWith('casa'))
             .map((p) => p.ruta);
         expect(rutas).toHaveLength(11);
         expect(rutas.every((r) => r.startsWith('signos/'))).toBe(true);
@@ -94,24 +100,41 @@ describe('de que carpeta sale cada texto', () => {
 });
 
 describe('las posiciones de una carta', () => {
-    it('son catorce, en orden de carta y sin repetir', () => {
+    it('son veinticinco, en orden de carta y sin repetir', () => {
+        // Catorce puntos y las once casas, que van al final.
         const pos = posicionesInterpretacion(CARTA);
-        expect(pos).toHaveLength(14);
+        expect(pos).toHaveLength(25);
         expect(pos.slice(0, 4).map((p) => p.punto)).toEqual(['sol', 'luna', 'asc', 'mercurio']);
-        expect(new Set(pos.map((p) => p.ruta)).size).toBe(14);
+        expect(pos.slice(14).map((p) => p.punto)).toEqual(CASAS_INTERPRETADAS.map((n) => `casa${n}`));
+        expect(new Set(pos.map((p) => p.ruta)).size).toBe(25);
     });
 
     it('un punto que el motor no calculo no entra', () => {
         // Los puntos opcionales se pueden apagar en los ajustes.
         const sinLilith = { ...CARTA, puntos: CARTA.puntos.filter((p) => p.id !== 'lilith') };
         const pos = posicionesInterpretacion(sinLilith);
-        expect(pos).toHaveLength(13);
+        expect(pos).toHaveLength(24);
         expect(pos.some((p) => p.punto === 'lilith')).toBe(false);
     });
 
-    it('las casas quedan afuera hasta que esten sus 36 textos', () => {
-        expect(INCLUIR_CASAS).toBe(false);
-        expect(posicionesInterpretacion(CARTA).some((p) => p.punto.startsWith('casa'))).toBe(false);
+    it('entran las casas 2 a 12, con el texto corto y el ancla de su pagina', () => {
+        expect(INCLUIR_CASAS).toBe(true);
+        const casa10 = porPunto().casa10;
+        expect(casa10.ruta).toBe('signos/casa10-tauro');
+        expect(casa10.pagina).toBe('https://sebabru.com/carta-natal/casas/casa-10/#tauro');
+        expect(casa10.titulo).toBe('Tauro en la casa 10');
+    });
+
+    it('la casa 1 NO entra: su cuspide es el Ascendente, que ya tiene la suya', () => {
+        const pos = posicionesInterpretacion(CARTA);
+        expect(pos.some((p) => p.punto === 'casa1')).toBe(false);
+        // Y el Ascendente sigue llevando al texto largo, no al corto de la casa.
+        expect(porPunto().asc.ruta).toBe('asc-leo');
+    });
+
+    it('una carta sin cuspides no rompe', () => {
+        const sinCusps = { ...CARTA, cusps: undefined };
+        expect(posicionesInterpretacion(sinCusps)).toHaveLength(14);
     });
 
     it('urlPagina siempre termina en barra: es la URL canonica del sitio', () => {
@@ -120,9 +143,9 @@ describe('las posiciones de una carta', () => {
 });
 
 describe('el HTML que sale', () => {
-    it('catorce desplegables cerrados, con la ruta y la pagina en el dataset', () => {
+    it('veinticinco desplegables cerrados, con la ruta y la pagina en el dataset', () => {
         const html = bloquesInterpretacion(CARTA);
-        expect((html.match(/<details/g) || [])).toHaveLength(14);
+        expect((html.match(/<details/g) || [])).toHaveLength(25);
         expect(html).not.toContain('open');
         expect(html).toContain('data-texto="luna-piscis"');
         expect(html).toContain('data-pagina="https://sebabru.com/carta-natal/lunas/piscis/"');
